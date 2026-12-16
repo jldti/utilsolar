@@ -1,0 +1,22 @@
+{
+  "slug": "lumiere-bronze",
+  "nome": "Lumière Bronze",
+  "segmento": "Espaço de bronzeamento",
+  "cidade": "Rio Branco (AC)",
+  "marca": {
+    "logo": "/img/lumiere-logo.jpg",
+    "tema": "lumiere",
+    "cores": { "fundo": "#2A1A12", "destaque": "#C9A24A", "superficie": "#F4ECE3", "texto": "#2A1A12" }
+  },
+  "titulo": "Vamos conhecer o seu espaço",
+  "subtitulo": "Uma conversa rápida com a nossa assistente, por texto ou áudio, para montarmos uma proposta feita para o seu negócio.",
+  "contexto": "A Charge Plus está preparando uma proposta para a Lumière Bronze, espaço de bronzeamento em Rio Branco (AC), com Instagram @lumiere.bronzeac (cerca de 1.900 seguidores), que se apresenta como 'bronzeamento com elegância e naturalidade' e acaba de inaugurar um espaço novo. A proposta envolve uma assistente de atendimento no WhatsApp e ações para trazer clientes antigas de volta, preencher horários vagos, reduzir faltas e vender pacotes. O objetivo do briefing é ter números reais do negócio para calcular o retorno e desenhar o primeiro mês de teste.",
+  "temas": [
+    { "id": "espaco", "titulo": "Seu espaço", "descobrir": "Nome do espaço e de quem está conversando, WhatsApp de contato (com DDD), e-mail opcional, cidade e bairro, quais serviços oferece (bronze natural com fita, a jato, máquina/cabine, depilação, estética, venda de produtos), Instagram e tamanho aproximado do público." },
+    { "id": "precos", "titulo": "Preços e agenda", "descobrir": "Preço da sessão avulsa, se vende pacotes e como são (sessões, preço, validade), dias e horários de atendimento, quantas clientes atende ao mesmo tempo, o que acontece quando chove (no caso de bronze ao sol)." },
+    { "id": "movimento", "titulo": "Seu movimento", "descobrir": "Sessões por mês em média, dias com horário sobrando, de cada 10 agendadas quantas faltam sem avisar, se cobra sinal/Pix para reservar, de cada 10 clientes quantas voltam em até 2 meses, meses mais fracos e quanto cai." },
+    { "id": "clientes", "titulo": "Suas clientes", "descobrir": "Onde ficam os contatos (planilha, sistema, agenda do celular, só no WhatsApp, papel), se sabe a data da última sessão de cada cliente, quantas clientes diferentes vieram em 12 meses, como os contatos chegaram, se as clientes sabem que podem receber mensagens (consentimento), se já fez disparos em massa e se o WhatsApp limitou o número." },
+    { "id": "ferramentas", "titulo": "Atendimento e ferramentas", "descobrir": "Como organiza a agenda hoje (papel, Google Agenda, sistema — qual), tipo de WhatsApp (comum, Business, plataforma), se tem CNPJ ou MEI, se tem Gerenciador de Negócios da Meta e se é verificado, quem responde o WhatsApp, se alguém consegue assumir uma conversa em poucos minutos." },
+    { "id": "objetivos", "titulo": "Seus objetivos", "descobrir": "O que mais quer resolver (clientes que somem, horários vazios, faltas, tempo no WhatsApp, poucas clientes novas, vender pacotes), o que a deixaria satisfeita em 30 dias em números, faixa de investimento mensal confortável, quem participa da decisão, se já conversou com outras empresas sobre algo parecido." }
+  ]
+}
