@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
-import { systemPrompt, ferramentas } from './prompt.mjs';
+import { systemPrompt, ferramentas, temasDoCliente } from './prompt.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const PORTA = +process.env.PORTA || 3350;
@@ -27,7 +27,7 @@ function carregarCliente(slug) {
   if (!SLUG.test(slug || '')) return null;
   try { return JSON.parse(fs.readFileSync(path.join(AQUI, 'clientes', slug + '.json'), 'utf8')); } catch { return null; }
 }
-const publico = (c) => ({ slug: c.slug, nome: c.nome, segmento: c.segmento, marca: c.marca, titulo: c.titulo, subtitulo: c.subtitulo, temas: c.temas.map((t) => ({ id: t.id, titulo: t.titulo })) });
+const publico = (c) => ({ slug: c.slug, nome: c.nome, segmento: c.segmento, marca: c.marca, titulo: c.titulo, subtitulo: c.subtitulo, temas: temasDoCliente(c).map((t) => ({ id: t.id, titulo: t.titulo })) });
 
 /* ---------- sessões (um JSON por sessão) ---------- */
 const UUID = /^[0-9a-f-]{36}$/;
@@ -43,7 +43,7 @@ async function gravar(s) {
   await fsp.rename(tmp, arq(s.id));
 }
 function progresso(s, c) {
-  const temas = c.temas.map((t) => ({ id: t.id, titulo: t.titulo, status: s.briefing.temas[t.id]?.status || 'pendente' }));
+  const temas = temasDoCliente(c).map((t) => ({ id: t.id, titulo: t.titulo, status: s.briefing.temas[t.id]?.status || 'pendente' }));
   return { cobertos: temas.filter((t) => t.status === 'coberto').length, total: temas.length, temas };
 }
 const visivel = (s, c) => ({ id: s.id, cliente: s.cliente, concluido: s.concluido, mensagens: s.mensagens.map(({ audioArq, ...m }) => m), progresso: progresso(s, c) });
@@ -113,6 +113,7 @@ async function conversar(s, c, res) {
         sse('progresso', progresso(s, c));
       } else if (b.name === 'finalizar_briefing') {
         if (!b.input.autorizou_uso) saida = 'Não finalizado: falta a autorização de uso das respostas.';
+        else if (!b.input.validado_pela_cliente) saida = 'Não finalizado: faça o resumo de validação e peça a confirmação dela antes.';
         else { s.briefing.final = b.input; s.concluido = true; }
       } else saida = 'ferramenta desconhecida';
       resultados.push({ type: 'tool_result', tool_use_id: b.id, content: saida });
