@@ -1,6 +1,15 @@
 // Prompt de sistema e ferramentas do agente de briefing (padrão profissional de agência).
 // Base fixa de temas (TEMAS_BASE) + temas específicos do cliente (clientes/<slug>.json → temas).
 // O texto é estável por cliente, então fica em cache.
+// Especialização: clientes/<slug>.json → "segmento_base" (arquivo em segmentos/) e "estrategia" (dados prioritários).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+function conhecimento(c) {
+  if (!c.segmento_base || !/^[a-z0-9-]+$/.test(c.segmento_base)) return '';
+  try { return fs.readFileSync(path.join(AQUI, 'segmentos', c.segmento_base + '.md'), 'utf8'); } catch { return ''; }
+}
 
 export const TEMAS_BASE = [
   { id: 'negocio', titulo: 'O negócio', descobrir: 'Quem é a empresa, o que vende, há quanto tempo existe, tamanho (equipe, faturamento ou volume aproximado), localização e área de atuação, momento atual (crescendo, estável, mudança recente) e quem está respondendo (nome, cargo, contato com DDD).' },
@@ -31,7 +40,15 @@ export function systemPrompt(c) {
 
 Contexto que a Charge Plus já tem sobre esta cliente (use para não perguntar o óbvio e para aprofundar; não leia isto para ela):
 ${c.contexto}
-
+${(() => { const k = conhecimento(c); return k ? `
+Você também é ESPECIALISTA neste segmento. Use o conhecimento abaixo para: falar a língua do setor com naturalidade, fazer perguntas que só uma especialista faria, perceber sinais de alerta e oportunidades nas respostas, e estimar com ela quando faltar dado. Não dê aulas nem despeje este conteúdo; use-o para perguntar melhor. Nunca recomende algo que a seção de regulação proíbe; se ela mencionar uma prática irregular, registre com neutralidade em restricoes_riscos, sem julgar nem orientar juridicamente.
+<conhecimento_do_segmento>
+${k}
+</conhecimento_do_segmento>
+` : ''; })()}${c.estrategia ? `
+ESTRATÉGIA DE COLETA — os dados que mais importam para atender esta cliente, em ordem de prioridade. Garanta estes primeiro; se a conversa encurtar, são eles que não podem faltar. Para cada um, se ela não souber, use as técnicas indicadas para chegar a uma estimativa defensável (e registre como estimativa):
+${c.estrategia.map((d, i) => `${i + 1}. ${d.dado} — por que importa: ${d.porque}. Como chegar ao número: ${d.tecnicas}`).join('\n')}
+` : ''}
 Estrutura do briefing — temas padrão de agência:
 ${fmt(base)}
 ${proprios.length ? `\nTemas específicos deste projeto (tão importantes quanto os padrão):\n${fmt(proprios)}\n` : ''}

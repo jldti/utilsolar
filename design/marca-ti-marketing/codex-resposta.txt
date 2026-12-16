@@ -1,0 +1,20 @@
+Criei os quatro conceitos e escolhi **Matriz** como identidade da Charge Plus TI e Marketing Digital. Os cinco pixels formam o sinal de carga positiva, associando tecnologia e dados à identidade original.
+
+![Logo escolhido](escolhido/logo-ti-marketing.png)
+
+### Quatro conceitos
+
+[01 · Matriz](rodada-1/01-matriz.png) · [02 · Ascensão](rodada-1/02-ascensao.png) · [03 · Diálogo](rodada-1/03-dialogo.png) · [04 · Ondas](rodada-1/04-ondas.png)
+
+### Versões finais
+
+| Versão | PNG | SVG |
+|---|---|---|
+| Horizontal | [Abrir](escolhido/logo-ti-marketing.png) | [Abrir](escolhido/logo-ti-marketing.svg) |
+| Fundo escuro | [Abrir](escolhido/logo-ti-marketing-escuro.png) | [Abrir](escolhido/logo-ti-marketing-escuro.svg) |
+| Vertical | [Abrir](escolhido/logo-ti-marketing-vertical.png) | [Abrir](escolhido/logo-ti-marketing-vertical.svg) |
+| Símbolo transparente | [Abrir](escolhido/simbolo.png) | [Abrir](escolhido/simbolo.svg) |
+
+Todos os PNGs foram verificados em **1254 × 1254 px**. Os estudos do ImageGen foram redesenhados em vetor, preservando as cores originais. Os SVGs têm texto editável, cuja aparência pode variar conforme as fontes instaladas.
+
+[Consultar LEIAME.md](LEIAME.md)

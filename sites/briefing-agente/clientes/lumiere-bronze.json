@@ -3,16 +3,93 @@
   "nome": "Lumière Bronze",
   "segmento": "Espaço de bronzeamento",
   "cidade": "Rio Branco (AC)",
-  "marca": { "logo": "/img/lumiere-logo.jpg" },
+  "marca": {
+    "logo": "/img/lumiere-logo.jpg"
+  },
   "titulo": "Vamos conhecer o seu espaço",
   "subtitulo": "Uma conversa com a nossa estrategista, por texto ou áudio, para montarmos uma proposta feita para o seu negócio.",
   "contexto": "Lumière Bronze é um espaço de bronzeamento em Rio Branco (AC), Instagram @lumiere.bronzeac (cerca de 1.900 seguidores), que se apresenta como 'bronzeamento com elegância e naturalidade' e acaba de inaugurar um espaço novo. A proposta provável envolve uma assistente de atendimento no WhatsApp e ações para trazer clientes antigas de volta, preencher horários vagos, reduzir faltas e vender pacotes; o briefing precisa dos números reais do negócio para calcular o retorno e desenhar o primeiro mês de teste.",
   "temas": [
-    { "id": "negocio", "descobrir": "Serviços oferecidos (bronze natural com fita, a jato, máquina ou cabine, depilação, estética, venda de produtos), bairro e Instagram." },
-    { "id": "objetivos", "descobrir": "Em 30 dias, o que a deixaria satisfeita em números (ex.: clientes antigas de volta, metade das faltas, dias fracos com agenda cheia)." },
-    { "id": "precos", "titulo": "Preços e agenda", "descobrir": "Preço da sessão avulsa, pacotes (sessões, preço, validade), dias e horários de atendimento, quantas atende ao mesmo tempo, o que faz quando chove (bronze ao sol)." },
-    { "id": "movimento", "titulo": "Movimento atual", "descobrir": "Sessões por mês em média, dias com horário sobrando, de cada 10 agendadas quantas faltam sem avisar, se cobra sinal ou Pix para reservar, de cada 10 clientes quantas voltam em até 2 meses, meses mais fracos e quanto o movimento cai." },
-    { "id": "base_clientes", "titulo": "Base de clientes", "descobrir": "Onde ficam os contatos (planilha, sistema, agenda do celular, só no WhatsApp, papel), se sabe a data da última sessão de cada cliente, quantas clientes diferentes vieram em 12 meses, se as clientes sabem que podem receber mensagens (consentimento) e se já fez disparos em massa e o WhatsApp limitou o número." },
-    { "id": "whatsapp", "titulo": "WhatsApp e operação", "descobrir": "Tipo de WhatsApp (comum, Business ou plataforma), se tem CNPJ ou MEI, se tem Gerenciador de Negócios da Meta e se é verificado, quem responde o WhatsApp hoje e se alguém consegue assumir uma conversa em poucos minutos." }
+    {
+      "id": "negocio",
+      "descobrir": "Serviços oferecidos (bronze natural com fita, a jato, banho de lua, esfoliação/hidratação, venda de produtos), se trabalha sozinha ou com equipe, tempo de atividade antes do espaço novo, bairro e Instagram."
+    },
+    {
+      "id": "objetivos",
+      "descobrir": "Em 30 dias, o que a deixaria satisfeita em números (ex.: clientes antigas de volta, metade das faltas, dias fracos com agenda cheia)."
+    },
+    {
+      "id": "precos",
+      "titulo": "Preços e agenda",
+      "descobrir": "Preço da sessão avulsa, pacotes (sessões, preço, validade), dias e horários de atendimento, quantas atende ao mesmo tempo, o que faz quando chove (bronze ao sol)."
+    },
+    {
+      "id": "movimento",
+      "titulo": "Movimento atual",
+      "descobrir": "Sessões por mês em média, dias com horário sobrando, de cada 10 agendadas quantas faltam sem avisar, se cobra sinal ou Pix para reservar, de cada 10 clientes quantas voltam em até 2 meses, meses mais fracos e quanto o movimento cai."
+    },
+    {
+      "id": "base_clientes",
+      "titulo": "Base de clientes",
+      "descobrir": "Onde ficam os contatos (planilha, sistema, agenda do celular, só no WhatsApp, papel), se sabe a data da última sessão de cada cliente, quantas clientes diferentes vieram em 12 meses, se as clientes sabem que podem receber mensagens (consentimento) e se já fez disparos em massa e o WhatsApp limitou o número."
+    },
+    {
+      "id": "whatsapp",
+      "titulo": "WhatsApp e operação",
+      "descobrir": "Tipo de WhatsApp (comum, Business ou plataforma), se tem CNPJ ou MEI, se tem Gerenciador de Negócios da Meta e se é verificado, quem responde o WhatsApp hoje e se alguém consegue assumir uma conversa em poucos minutos."
+    }
+  ],
+  "segmento_base": "bronzeamento",
+  "estrategia": [
+    {
+      "dado": "Ticket: preço da sessão avulsa, preço e regras dos pacotes, e qual é mais vendido",
+      "porque": "é a base de toda conta de retorno da proposta",
+      "tecnicas": "peça os valores da tabela atual; se variar por serviço, pegue o do serviço principal e o do jato; pergunte de cada 10 clientes quantas compram pacote"
+    },
+    {
+      "dado": "Volume: sessões por mês hoje",
+      "porque": "ponto de partida das metas e do cálculo de ganho",
+      "tecnicas": "se não souber, pergunte quantas atende num dia cheio e num dia fraco e quantos dias abre por semana; multiplique com ela e confirme o resultado"
+    },
+    {
+      "dado": "Capacidade e ocupação: quantas atende ao mesmo tempo, horários por dia e quanto sobra vazio",
+      "porque": "mostra quanto dá para crescer sem investir em estrutura e onde estão os horários a preencher",
+      "tecnicas": "pergunte quais dias e turnos costumam ficar vazios e quantas vagas sobram numa semana normal"
+    },
+    {
+      "dado": "Retorno: de cada 10 clientes, quantas voltam e em quanto tempo",
+      "porque": "o bronze dura poucos dias; recorrência é o coração do faturamento e da reativação",
+      "tecnicas": "peça para ela pensar nas últimas 10 clientes atendidas e quantas já tinham vindo antes; ou quantas fixas ela tem que vêm todo mês"
+    },
+    {
+      "dado": "Base de clientes: quantas diferentes em 12 meses, onde estão os contatos e se dá para saber a última visita",
+      "porque": "define o tamanho da reativação, que costuma ser o ganho mais rápido",
+      "tecnicas": "se não souber, pergunte quantas conversas de clientes tem no WhatsApp ou quantas fichas/linhas na agenda; uma faixa já serve"
+    },
+    {
+      "dado": "Consentimento e risco do número: as clientes sabem que podem receber mensagens; já houve disparo em massa ou bloqueio; tipo de WhatsApp; Meta verificada",
+      "porque": "determina se e como podemos contatar a base sem risco de banir o número dela e sem ferir a LGPD",
+      "tecnicas": "pergunte de forma simples se no cadastro ela avisa que manda promoções, e se o app é o com a maleta (Business)"
+    },
+    {
+      "dado": "Faltas: de cada 10 agendadas quantas faltam sem avisar, e se cobra sinal",
+      "porque": "faltas são receita perdida fácil de recuperar com lembrete e sinal",
+      "tecnicas": "pergunte quantas faltas teve na última semana; se cobra sinal, quanto e por Pix"
+    },
+    {
+      "dado": "Sazonalidade e clima: meses fortes e fracos e o que acontece na chuva",
+      "porque": "em Rio Branco a estação chuvosa derruba o bronze natural; a proposta precisa de plano para esses meses",
+      "tecnicas": "pergunte quanto caiu o movimento no último período de chuvas comparado a um mês bom (metade? um terço?)"
+    },
+    {
+      "dado": "Objetivo com número e prazo, investimento mensal confortável e quem decide",
+      "porque": "sem isso não há proposta fechável",
+      "tecnicas": "converta desejos em meta: 'quantas clientes a mais por semana te deixariam satisfeita em 30 dias?'; para investimento ofereça faixas (até 500, 500 a 1.000, 1.000 a 2.000, acima)"
+    },
+    {
+      "dado": "Quem atende o WhatsApp, tempo de resposta e o que mais toma tempo",
+      "porque": "mostra a dor operacional que a assistente resolve e o tom que ela deve ter",
+      "tecnicas": "pergunte quantas mensagens recebe por dia, quais perguntas se repetem e quanto tempo demora para responder num dia cheio"
+    }
   ]
 }

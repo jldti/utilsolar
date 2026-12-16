@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-label="Charge Plus TI e Marketing Digital">
+<rect width="1254" height="1254" fill="#0A2540"/>
+<g transform="translate(86 517) scale(1.1)" color="#FFFFFF" fill="#FFFFFF">
+<path d="M153 15 Q161 20 156 29 L141 53 Q136 61 127 57 A50 50 0 1 0 131 141 Q138 136 146 141 L166 155 Q174 161 167 170 A100 100 0 1 1 153 15Z"/>
+<g fill="#3CCB5A"><rect x="147" y="86" width="23" height="23" rx="6"/>
+<rect x="175" y="86" width="23" height="23" rx="6"/>
+<rect x="119" y="86" width="23" height="23" rx="6"/>
+<rect x="147" y="114" width="23" height="23" rx="6"/>
+<rect x="147" y="58" width="23" height="23" rx="6"/></g>
+</g>
+<g transform="translate(343 524)" font-family="Inter, Arial, sans-serif" fill="#FFFFFF">
+<text y="111" font-size="150" font-weight="800" letter-spacing="-6">Charge<tspan dx="18" fill="#3CCB5A">Plus</tspan></text>
+<text x="6" y="194" font-size="49" font-weight="500" letter-spacing="9">TI E MARKETING DIGITAL</text>
+</g>
+</svg>
