@@ -10,5 +10,5 @@
  */
 window.CONFIG = {
   ENDPOINT: '',
-  WHATSAPP: ''
+  WHATSAPP: '5561998307744'
 };
