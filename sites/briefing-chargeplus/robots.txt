@@ -1,0 +1,3 @@
+# Briefing de clientes: não deve aparecer em buscadores.
+User-agent: *
+Disallow: /
