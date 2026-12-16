@@ -1,0 +1,190 @@
+{
+ "intro": {
+  "src": "audio/intro.mp3",
+  "texto": "Olá! Que bom ter você aqui. Eu vou ler este questionário com você. Vamos conhecer o seu espaço de bronzeamento. Com estas respostas montamos uma proposta feita para o seu negócio, com números reais e sem chute. Responda no seu ritmo: se não souber algo agora, deixe em branco ou dê uma estimativa. A gente completa junto na conversa. São 6 etapas curtas, leva uns doze minutos, e quase tudo é só tocar na opção. As respostas ficam salvas sozinhas neste aparelho. Vamos começar?"
+ },
+ "etapa-0": {
+  "src": "audio/etapa-0.mp3",
+  "texto": "Etapa 1: Seu espaço. Primeiro, o básico. Saber que tipo de bronze você faz já muda muita coisa: o que pode ser divulgado, os horários oferecidos e o que a assistente pode responder sobre cuidados com a pele."
+ },
+ "q-nome": {
+  "src": "audio/q-nome.mp3",
+  "texto": "Nome do espaço. Essa é obrigatória. É só tocar no campo e escrever."
+ },
+ "q-resp": {
+  "src": "audio/q-resp.mp3",
+  "texto": "Seu nome. Essa é obrigatória. É só tocar no campo e escrever."
+ },
+ "q-tel": {
+  "src": "audio/q-tel.mp3",
+  "texto": "Seu WhatsApp para contato. Essa é obrigatória. Com DDD. Por exemplo: (11) 98765-4321. É só tocar no campo e escrever."
+ },
+ "q-email": {
+  "src": "audio/q-email.mp3",
+  "texto": "Seu e-mail (opcional). Se preferir receber a proposta também por e-mail. É só tocar no campo e escrever."
+ },
+ "q-cidade": {
+  "src": "audio/q-cidade.mp3",
+  "texto": "Cidade e bairro. É só tocar no campo e escrever."
+ },
+ "q-serv": {
+  "src": "audio/q-serv.mp3",
+  "texto": "Quais serviços você oferece? Essa é obrigatória. Pode marcar quantas quiser: Bronze natural (no sol, com fita), Bronze a jato, Máquina ou cabine com lâmpadas, Depilação, Outros serviços de estética e Venda de produtos."
+ },
+ "q-insta": {
+  "src": "audio/q-insta.mp3",
+  "texto": "Instagram do espaço. Por exemplo: @meuespaco. Se quiser, diga mais ou menos quantos seguidores tem. É só tocar no campo e escrever."
+ },
+ "etapa-1": {
+  "src": "audio/etapa-1.mp3",
+  "texto": "Etapa 2: Preços e agenda. Com o valor da sessão e quantas clientes você atende, calculamos quantos agendamentos a mais por mês já pagam o investimento. Assim você decide com a conta na mão."
+ },
+ "q-preco": {
+  "src": "audio/q-preco.mp3",
+  "texto": "Quanto custa uma sessão avulsa? As opções são: Até 60 reais, de 61 a 80 reais, de 81 a 100 reais, de 101 a 150 reais, ou Acima de 150 reais."
+ },
+ "q-pacote": {
+  "src": "audio/q-pacote.mp3",
+  "texto": "Você vende pacotes de sessões? As opções são: Sim, Não, ou Já vendi, mas parei."
+ },
+ "q-pacote_d": {
+  "src": "audio/q-pacote_d.mp3",
+  "texto": "Se vende, como são os pacotes? Quantas sessões, preço e validade. Por exemplo: 4 sessões por R$ 260, válido por 60 dias. Escreva com as suas palavras, do jeito que preferir."
+ },
+ "q-dias": {
+  "src": "audio/q-dias.mp3",
+  "texto": "Em quais dias você atende? Pode marcar quantas quiser: Segunda, Terça, Quarta, Quinta, Sexta, Sábado e Domingo."
+ },
+ "q-cap": {
+  "src": "audio/q-cap.mp3",
+  "texto": "Quantas clientes você consegue atender ao mesmo tempo? As opções são: 1, 2 ou 3, 4 a 6, ou 7 ou mais."
+ },
+ "q-chuva": {
+  "src": "audio/q-chuva.mp3",
+  "texto": "Quando chove, o que costuma acontecer? As opções são: Remarcamos a sessão, Atendemos em área coberta, Devolvemos o valor, ou Não se aplica: não faço bronze no sol."
+ },
+ "etapa-2": {
+  "src": "audio/etapa-2.mp3",
+  "texto": "Etapa 3: Seu movimento. Aqui anotamos como está hoje. É o ponto de partida para mostrar, depois de 30 dias, o que mudou de verdade. Estimativas já ajudam muito."
+ },
+ "q-atend": {
+  "src": "audio/q-atend.mp3",
+  "texto": "Quantas sessões você faz por mês, em média? As opções são: Até 50, 51 a 100, 101 a 200, 201 a 400, Mais de 400, ou Não sei dizer."
+ },
+ "q-vagos": {
+  "src": "audio/q-vagos.mp3",
+  "texto": "Em quais dias costuma sobrar horário livre? Pode marcar quantas quiser: Segunda, Terça, Quarta, Quinta, Sexta, Sábado, Domingo e Quase nunca sobra."
+ },
+ "q-faltas": {
+  "src": "audio/q-faltas.mp3",
+  "texto": "De cada 10 clientes agendadas, quantas costumam faltar sem avisar? As opções são: Nenhuma, 1, 2, 3 ou mais, ou Não sei dizer."
+ },
+ "q-sinal": {
+  "src": "audio/q-sinal.mp3",
+  "texto": "Você pede um sinal (por exemplo, via Pix) para reservar o horário? As opções são: Sim, sempre, Às vezes, ou Não."
+ },
+ "q-retorno": {
+  "src": "audio/q-retorno.mp3",
+  "texto": "De cada 10 clientes, quantas voltam para outra sessão em até 2 meses? As opções são: Até 2, 3 a 5, 6 a 8, Quase todas, ou Não sei dizer."
+ },
+ "q-fracos": {
+  "src": "audio/q-fracos.mp3",
+  "texto": "Quais meses costumam ser mais fracos? Se souber, conte em Algo mais quanto o movimento cai nesses meses. Pode marcar quantas quiser: Janeiro, Fevereiro, Março, Abril, Maio, Junho, Julho, Agosto, Setembro, Outubro, Novembro, Dezembro e O movimento é parecido o ano todo."
+ },
+ "etapa-3": {
+  "src": "audio/etapa-3.mp3",
+  "texto": "Etapa 4: Suas clientes. Quem já conhece o seu trabalho é quem volta mais fácil. Queremos entender onde estão esses contatos e como falar com elas do jeito certo, cuidando do seu número de WhatsApp e da privacidade de cada cliente."
+ },
+ "q-onde": {
+  "src": "audio/q-onde.mp3",
+  "texto": "Onde ficam os contatos das clientes? Pode marcar quantas quiser: Planilha, Sistema de agenda, Agenda do celular, Só nas conversas do WhatsApp e Caderno ou fichas de papel."
+ },
+ "q-ultima": {
+  "src": "audio/q-ultima.mp3",
+  "texto": "Dá para saber quando foi a última sessão de cada cliente? As opções são: Sim, de todas, De parte delas, ou Não."
+ },
+ "q-ano": {
+  "src": "audio/q-ano.mp3",
+  "texto": "Quantas clientes diferentes vieram nos últimos 12 meses? As opções são: Até 200, 201 a 500, 501 a 1.000, 1.001 a 3.000, Mais de 3.000, ou Não sei dizer."
+ },
+ "q-coleta": {
+  "src": "audio/q-coleta.mp3",
+  "texto": "Como esses contatos chegaram até você? Pode marcar quantas quiser: Ficha ou cadastro no atendimento, Conversas no WhatsApp, Instagram, Indicação de clientes, Lista de outra origem e Não lembro."
+ },
+ "q-autoriz": {
+  "src": "audio/q-autoriz.mp3",
+  "texto": "As clientes sabem que podem receber mensagens do espaço? As opções são: Sim, e isso fica anotado (ficha ou formulário), Sim, combinamos na conversa, ou Não tenho certeza."
+ },
+ "q-disparo": {
+  "src": "audio/q-disparo.mp3",
+  "texto": "Você já mandou a mesma mensagem para muitas clientes de uma vez por este número? As opções são: Nunca, Sim, e correu tudo bem, Sim, e o WhatsApp limitou ou bloqueou o número, ou Não sei dizer."
+ },
+ "etapa-4": {
+  "src": "audio/etapa-4.mp3",
+  "texto": "Etapa 5: Atendimento e ferramentas. Assim sabemos se dá para aproveitar o que você já usa ou se precisamos preparar algo novo, e quanto tempo leva para começar."
+ },
+ "q-sist": {
+  "src": "audio/q-sist.mp3",
+  "texto": "Como você organiza a agenda hoje? Se usa um sistema, conte o nome e se gosta dele em Algo mais. As opções são: Caderno ou agenda de papel, Agenda do celular ou Google Agenda, Um sistema de agendamento, ou Pelas conversas do WhatsApp."
+ },
+ "q-wa": {
+  "src": "audio/q-wa.mp3",
+  "texto": "Qual WhatsApp o espaço usa? As opções são: WhatsApp comum, WhatsApp Business (o app com a maleta), WhatsApp ligado a uma plataforma de atendimento, ou Não sei dizer."
+ },
+ "q-cnpj": {
+  "src": "audio/q-cnpj.mp3",
+  "texto": "O espaço tem CNPJ? As opções são: Sim, Sim, sou MEI, ou Ainda não."
+ },
+ "q-meta": {
+  "src": "audio/q-meta.mp3",
+  "texto": "O espaço tem uma conta comercial no Facebook (Gerenciador de Negócios da Meta)? Tudo bem não saber: a gente ajuda com essa parte. As opções são: Sim, e já é verificada, Sim, mas não sei se é verificada, Não, ou Não sei o que é isso."
+ },
+ "q-quem": {
+  "src": "audio/q-quem.mp3",
+  "texto": "Quem responde o WhatsApp hoje? Pode marcar quantas quiser: Eu mesma, Recepcionista ou atendente, Outra pessoa da equipe e Quem estiver livre."
+ },
+ "q-apoio": {
+  "src": "audio/q-apoio.mp3",
+  "texto": "Quando uma cliente precisar falar com uma pessoa, alguém consegue responder em poucos minutos? As opções são: Sim, quase sempre, Só em alguns horários, ou Dificilmente."
+ },
+ "etapa-5": {
+  "src": "audio/etapa-5.mp3",
+  "texto": "Etapa 6: Seus objetivos. Por fim, queremos combinar com você o que seria um bom resultado, em números. É isso que guia a proposta e o primeiro mês de teste. Esta é a última etapa."
+ },
+ "q-dor": {
+  "src": "audio/q-dor.mp3",
+  "texto": "O que você mais gostaria de resolver? Pode marcar quantas quiser: Clientes que somem, Horários vazios na agenda, Faltas sem aviso, Tempo gasto respondendo WhatsApp, Poucas clientes novas e Vender mais pacotes."
+ },
+ "q-meta30": {
+  "src": "audio/q-meta30.mp3",
+  "texto": "Em 30 dias, o que deixaria você satisfeita? Por exemplo: 30 clientes antigas de volta, metade das faltas, terças com agenda cheia. Escreva com as suas palavras, do jeito que preferir."
+ },
+ "q-orc": {
+  "src": "audio/q-orc.mp3",
+  "texto": "Para a proposta caber no seu momento, qual faixa de investimento mensal parece confortável? As opções são: Até 500 reais, de 500 a 1.000 reais, de 1.000 a 2.000 reais, Acima de 2.000 reais, ou Prefiro conversar antes."
+ },
+ "q-decide": {
+  "src": "audio/q-decide.mp3",
+  "texto": "Quem participa da decisão? As opções são: Só eu, Eu e sócio(a), Eu e alguém da família, ou Outra pessoa decide."
+ },
+ "q-outras": {
+  "src": "audio/q-outras.mp3",
+  "texto": "Você já conversou com outras empresas sobre algo parecido? Se quiser, conte em Algo mais o que ofereceram. As opções são: Não, Sim, estou avaliando, ou Sim, já uso ou já usei."
+ },
+ "q-obs": {
+  "src": "audio/q-obs.mp3",
+  "texto": "Algo mais que a gente deva saber? Dúvidas, ideias, o nome do sistema que você usa, o que for. Escreva com as suas palavras, do jeito que preferir."
+ },
+ "q-lgpd": {
+  "src": "audio/q-lgpd.mp3",
+  "texto": "Autorizo a ChargePlus a usar estas respostas somente para preparar a minha proposta. Seus dados ficam só com a ChargePlus, não são repassados a ninguém e você pode pedir para apagá-los quando quiser. Para seguir, toque em Concordo."
+ },
+ "revisao": {
+  "src": "audio/revisao.mp3",
+  "texto": "Pronto, chegamos à revisão. Confira as suas respostas com calma. Se quiser mudar alguma coisa, toque em Editar, ao lado do bloco. Quando estiver tudo certo, toque no botão de enviar no fim da página."
+ },
+ "enviado": {
+  "src": "audio/enviado.mp3",
+  "texto": "Recebemos as suas respostas. Muito obrigado! A equipe Charge Plus vai analisar tudo e falar com você em breve."
+ }
+}

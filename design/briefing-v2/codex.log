@@ -1,0 +1,1670 @@
+OpenAI Codex v0.167.0-alpha.3.2
+--------
+workdir: C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a27f81-2a6c-7b91-8c41-1da4795ea18c
+--------
+user
+Você é revisor independente (gerente de qualidade) de um site estático. NÃO edite nenhum arquivo: apenas leia e responda.
+Pasta do site: C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus (index.html, css/briefing.css, app.js, leitura.js, perguntas.js, config.js). Capturas em C:\Users\Valmer\teste\utilsolar\design\briefing-v2\capturas. README.md descreve o comportamento esperado (validação, rascunho por ?c=, LGPD obrigatória, WhatsApp, copiar, envio por ENDPOINT).
+É um briefing para a dona de um espaço de bronzeamento (marca Lumière: chocolate, dourado, marfim), com narração por mp3 (audio/manifest.json: intro, etapa-N, q-<id>, revisao, enviado) e reserva por speechSynthesis. CSP do servidor: script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'.
+Procure: bugs de lógica (validação, navegação, envio, rascunho, player de áudio: ordem dos trechos, pausa/retomada, troca de etapa, fallback), violações de CSP (script inline, handlers inline, recursos externos), problemas de acessibilidade graves (contraste AA, foco, rótulos), e falhas visíveis nas capturas.
+Responda em português, lista priorizada: [GRAVE]/[MÉDIO]/[MENOR], arquivo:linha, problema, correção sugerida. Só aponte o que tiver evidência no código ou na captura. Seja conciso (máx. 15 itens).
+
+2026-12-16T15:38:23.878733Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.cucaleve.com.br/mcp)")))
+2026-12-16T15:38:24.035398Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.zapier.com/.well-known/oauth-protected-resource/api/v1/connect\"" })
+2026-12-16T15:38:24.039585Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp\", scope=\"openid email offline_access\"" })
+2026-12-16T15:38:24.306011Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.cucaleve.com.br/mcp)")))
+2026-12-16T15:38:24.339649Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", error=\"invalid_token\", error_description=\"Missing or invalid access token. Pass an Apify API token in the Authorization: Bearer <token> header. Create one at https://console.apify.com/settings/integrations?createApiToken=true&for=MCP and copy it right away; it is shown only once.\"" })
+2026-12-16T15:38:24.356614Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.granola.ai/.well-known/oauth-protected-resource\"" })
+2026-12-16T15:38:24.449706Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://ai.metricool.com/.well-known/oauth-protected-resource\"" })
+2026-12-16T15:38:25.496784Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.cucaleve.com.br/mcp)")))
+warning: Exceeded skills context budget. All skill descriptions were removed and 485 additional skills were not included in the model-visible skills list.
+hook: SessionStart
+hook: SessionStart Completed
+codex
+Vou usar as habilidades de revisão de código e acessibilidade para conferir o site contra o README e as capturas, sem editar arquivos.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Encoding UTF8 C:/Users/Valmer/.codex/plugins/cache/claude-cowork/engineering/1.2.0/skills/code-review/SKILL.md,C:/Users/Valmer/.codex/plugins/cache/claude-cowork/design/1.2.0/skills/accessibility-review/SKILL.md | Select-String '"'^#|must'"'; Get-Content -Encoding UTF8 README.md; Get-ChildItem ../../design/briefing-v2/capturas | Select-Object Name; Get-ChildItem *.js,*.html,css/*.css | Select-Object Name,Length" in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 479ms:
+N�o � poss�vel definir a propriedade. A defini��o de propriedades tem suporte apenas nos tipos principais deste modo 
+de linguagem.
+No linha:2 caractere:1
++ [Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Encodin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : PropertySetterNotSupportedInConstrainedLanguage
+ 
+
+# /code-review
+## Usage
+## How It Works
+## Review Dimensions
+### Security
+### Performance
+### Correctness
+### Maintainability
+## Output
+## Code Review: [PR title or file]
+### Summary
+### Critical Issues
+### Suggestions
+### What Looks Good
+### Verdict
+## If Connectors Available
+## Tips
+# /accessibility-review
+## Usage
+## WCAG 2.1 AA Quick Reference
+### Perceivable
+### Operable
+### Understandable
+### Robust
+## Common Issues
+## Testing Approach
+## Output
+## Accessibility Audit: [Design/Page Name]
+### Summary
+### Findings
+#### Perceivable
+#### Operable
+#### Understandable
+#### Robust
+### Color Contrast Check
+### Keyboard Navigation
+### Screen Reader
+### Priority Fixes
+## If Connectors Available
+## Tips
+# Briefing ChargePlus
+
+Formul�rio de briefing em etapas para clientes da ChargePlus. � um site est�tico (HTML, CSS e JavaScript puros, sem build), feito para rodar na Vercel num subdom�nio pr�prio, por exemplo `briefing.chargeplus.com.br`.
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | P�gina e estilos. A marca "ChargePlus" aparece em texto no topo e no rodap� (h� coment�rios `MARCA:` onde trocar por logo). |
+| `perguntas.js` | Textos de abertura (`intro`) e perguntas (`etapas`). Edite aqui para mudar o question�rio. |
+| `config.js` | `ENDPOINT` (Apps Script) e `WHATSAPP` (n�mero da ag�ncia). |
+| `app.js` | L�gica: etapas, valida��o, rascunho, revis�o e envio. |
+| `apps-script.gs` | C�digo para colar no Google Apps Script; grava as respostas numa planilha. N�o � publicado no site. |
+| `vercel.json` | URLs limpas e cabe�alhos de seguran�a (CSP, X-Frame-Options etc.). |
+| `robots.txt` | Bloqueia buscadores. A p�gina tamb�m tem `<meta name="robots" content="noindex">`. |
+| `.vercelignore` | Impede que `README.md` e `apps-script.gs` sejam publicados. |
+
+## Como funciona o envio
+
+1. A pessoa responde; tudo fica salvo no pr�prio aparelho (localStorage), separado por cliente.
+2. Campos obrigat�rios (`req:true` em `perguntas.js`) e a autoriza��o `lgpd` = "Concordo" s�o conferidos antes de avan�ar e antes de enviar. Se faltar algo, aparece a mensagem embaixo do campo e o cursor vai at� ele.
+3. Na revis�o, **Enviar respostas** faz um `POST` para o `ENDPOINT` (Google Apps Script), com `Content-Type: text/plain` e `mode: 'no-cors'`, para n�o disparar a verifica��o CORS que o Apps Script n�o atende. Corpo enviado:
+   ```json
+   {"cliente":"espaco-sol","enviadoEm":"2026-12-16T13:00:00.000Z","pagina":"https://briefing.../","respostas":{"nome":"...","serv":"A, B"},"rotulos":{"nome":"Nome do espa�o"}}
+   ```
+   Com `no-cors` o navegador n�o deixa ler a resposta. Por isso a p�gina considera "enviado" quando n�o h� erro de rede e mostra a tela de sucesso. Confira a planilha nos testes.
+4. **Enviar pelo WhatsApp** sempre aparece como op��o secund�ria. Ele abre `https://wa.me/<WHATSAPP>?text=...` com as respostas j� montadas. Se o `ENDPOINT` estiver vazio, o bot�o do WhatsApp vira o principal. Se o envio falhar (sem internet ou tempo esgotado), aparece um aviso e o WhatsApp ganha destaque. **Copiar respostas** tamb�m fica sempre dispon�vel.
+
+## 1. Configurar a planilha (Google Apps Script)
+
+1. Crie uma planilha no Google Sheets com a conta da ag�ncia.
+2. Na planilha, v� em **Extens�es > Apps Script**, apague o conte�do e cole todo o `apps-script.gs`.
+3. Se quiser receber e-mail a cada envio, preencha `EMAIL_AVISO` no topo do script. Depois salve.
+4. V� em **Implantar > Nova implanta��o > App da Web**, com **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**. Implante e autorize.
+5. Copie a URL que termina em `/exec`. Ao abri-la no navegador, deve aparecer `{"ok":true,"status":"online"}`.
+6. Para atualizar o script depois, use **Gerenciar implanta��es > editar > Nova vers�o**. Assim a URL continua a mesma.
+
+A aba `Respostas` � criada sozinha. A linha 1 traz os ids das perguntas (mais Data/hora, Cliente e P�gina) e a linha 2 traz o texto de cada pergunta. Se uma pergunta nova aparecer, ela ganha uma coluna nova no fim.
+
+## 2. Preencher o `config.js`
+
+```js
+window.CONFIG = {
+  ENDPOINT: 'https://script.google.com/macros/s/XXXX/exec',
+  WHATSAPP: '5511987654321'   // DDI + DDD + n�mero, s� d�gitos
+};
+```
+
+## 3. Publicar na Vercel
+
+**Pelo painel:** suba esta pasta para um reposit�rio no GitHub. Na Vercel, clique em **Add New > Project** e importe o reposit�rio. Em **Root Directory**, escolha `sites/briefing-chargeplus`. Em **Framework Preset**, escolha **Other**, sem comando de build e sem diret�rio de sa�da. Depois clique em **Deploy**.
+
+**Pelo terminal**, dentro desta pasta:
+
+```bash
+npx vercel          # primeira vez: login e cria��o do projeto (gera um link de pr�-visualiza��o)
+npx vercel --prod   # publica em produ��o
+```
+
+## 4. Apontar o subdom�nio
+
+1. Na Vercel, abra o projeto e v� em **Settings > Domains > Add**. Digite `briefing.chargeplus.com.br`.
+2. No painel onde o DNS do dom�nio � gerenciado (Registro.br, Cloudflare, provedor de hospedagem etc.), crie o registro:
+
+   | Tipo | Nome | Valor |
+   |---|---|---|
+   | CNAME | `briefing` | `cname.vercel-dns.com` |
+
+   No Cloudflare, deixe a nuvem **cinza** (somente DNS). Se a Vercel mostrar um valor de CNAME espec�fico para o projeto, use o valor que ela mostrar.
+3. Se a Vercel pedir verifica��o (quando o dom�nio j� est� em outra conta), crie o registro **TXT** `_vercel` com o valor indicado.
+4. Espere a Vercel mostrar **Valid Configuration**. O certificado HTTPS � emitido automaticamente, o que leva de alguns minutos a algumas horas, conforme a propaga��o do DNS.
+
+## 5. Gerar um link por cliente
+
+Acrescente `?c=` com o nome do cliente:
+
+```
+https://briefing.chargeplus.com.br/?c=espaco-sol-dourado
+```
+
+- O nome aparece no t�tulo da aba e no topo da p�gina, como "Espaco Sol Dourado".
+- Ele tamb�m separa o rascunho salvo no aparelho e vai na coluna **Cliente** da planilha.
+- S� s�o aceitos `a-z`, `0-9` e `-`. Acentos e espa�os s�o convertidos e o resto � removido. Prefira nomes sem acento.
+- Sem `?c=`, o cliente fica registrado como `geral`.
+
+## Checklist de teste (antes de mandar para o cliente)
+
+- [ ] O link abre em HTTPS no subdom�nio, no celular e no computador.
+- [ ] O cabe�alho mostra o texto de `intro` e o nome do cliente (`?c=`).
+- [ ] Clicar em "Continuar" sem preencher os obrigat�rios (nome, seu nome, WhatsApp e servi�os) mostra a mensagem embaixo do campo e n�o avan�a.
+- [ ] Um telefone sem DDD e um e-mail inv�lido s�o recusados.
+- [ ] Recarregar a p�gina mant�m as respostas. Um link com outro `?c=` come�a vazio.
+- [ ] Na revis�o, sem marcar "Concordo" (LGPD), o envio n�o acontece e a p�gina leva at� o campo.
+- [ ] "Enviar respostas" mostra a tela de sucesso e cria uma linha nova na planilha, com o cliente certo.
+- [ ] Se `EMAIL_AVISO` estiver preenchido, o e-mail de aviso chega.
+- [ ] "Enviar pelo WhatsApp" abre a conversa com o n�mero da ag�ncia e o texto montado.
+- [ ] "Copiar respostas" copia o texto.
+- [ ] Com o `ENDPOINT` vazio, s� aparecem WhatsApp e Copiar.
+- [ ] Os cabe�alhos de seguran�a est�o ativos. Rode `curl -sI https://briefing.chargeplus.com.br/` e confira `content-security-policy`, `x-frame-options` e `x-robots-tag`.
+- [ ] `https://briefing.chargeplus.com.br/robots.txt` responde com `Disallow: /`.
+- [ ] `README.md` e `apps-script.gs` respondem com 404 no dom�nio publicado.
+
+## Privacidade
+
+As respostas ficam no navegador da pessoa at� o envio. Depois do envio, ficam s� na planilha da ag�ncia. O consentimento `lgpd` � obrigat�rio para enviar. Se um cliente pedir para apagar os dados, remova a linha dele na planilha. Para limpar o rascunho do aparelho, basta apagar os dados do site no navegador.
+
+Name : celular-01-abertura.png
+
+
+Name : celular-02-narracao-boas-vindas.png
+
+
+Name : celular-03-player-ativo.png
+
+
+Name : celular-04-player-pausado-resposta.png
+
+
+Name : celular-05-etapa-1.png
+
+
+Name : celular-06-erros-validacao.png
+
+
+Name : celular-07-etapa-1-preenchida.png
+
+
+Name : celular-08-etapa-3-muitas-opcoes.png
+
+
+Name : celular-09-ouvir-esta-pergunta.png
+
+
+Name : celular-11-lgpd-obrigatoria.png
+
+
+Name : celular-12-revisao.png
+
+
+Name : celular-13-sucesso.png
+
+
+Name : celular-14-player-pronto.png
+
+
+Name : desktop-01-abertura.png
+
+
+Name : desktop-02-narracao-boas-vindas.png
+
+
+Name : desktop-03-player-ativo.png
+
+
+Name : desktop-04-player-pausado-resposta.png
+
+
+Name : desktop-05-etapa-1.png
+
+
+Name : desktop-06-erros-validacao.png
+
+
+Name : desktop-07-etapa-1-preenchida.png
+
+
+Name : desktop-08-etapa-3-muitas-opcoes.png
+
+
+Name : desktop-09-ouvir-esta-pergunta.png
+
+
+Name : desktop-11-lgpd-obrigatoria.png
+
+
+Name : desktop-12-revisao.png
+
+
+Name : desktop-13-sucesso.png
+
+
+Name : desktop-14-player-pronto.png
+
+
+Name   : app.js
+Length : 24287
+
+
+Name   : config.js
+Length : 602
+
+
+Name   : leitura.js
+Length : 17975
+
+
+Name   : perguntas.js
+Length : 8636
+
+
+Name   : index.html
+Length : 5661
+
+
+Name   : briefing.css
+Length : 28348
+
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines app.js; Read-Lines config.js' in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 245ms:
+1 /* Briefing ChargePlus: script principal.
+2  * L� as perguntas de window.BRIEFING (perguntas.js) e a configura��o de window.CONFIG (config.js).
+3  * Fica em arquivo separado (e n�o inline) para a Content-Security-Policy poder usar script-src 'self'.
+4  * Em perguntas.js s� o campo `why` aceita HTML (<b>); t�tulos, r�tulos, dicas e op��es s�o texto simples.
+5  */
+6 (function () {
+7   'use strict';
+9   var CONFIG = window.CONFIG || {};
+10   var ENDPOINT = String(CONFIG.ENDPOINT || '').trim();
+11   var WHATSAPP = String(CONFIG.WHATSAPP || '').replace(/\D/g, '');
+12   var BRAND = 'ChargePlus';
+13   var LGPD_ID = 'lgpd', LGPD_OK = 'Concordo';
+15   var nav = document.getElementById('nav');
+16   var panel = document.getElementById('panel');
+18   /* �cones (SVG inline, tra�o 2px, mesma grade de 24) */
+19   function svg(d, size, sw, cls) {
+20     return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+21   }
+22   var I = {
+23     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+24     seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+25     volta: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+26     som: '<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4Z"/><path d="M16 9a4.200 4.200 0 0 1 0 6M18.800 6.500a8 8 0 0 1 0 11"/>',
+27     stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
+28     lapis: '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500Z"/>',
+29     copia: '<rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 5.500v-.500A2 2 0 0 0 13.500 3H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h.500"/>',
+30     zap: '<path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.400-4.300A8.500 8.500 0 1 1 20.500 11.700Z"/><path d="M9 8.800c0 3 2.600 5.800 5.800 6.200l1.200-1.500-1.900-1-.9.800c-.9-.400-1.700-1.200-2.100-2.100l.8-.900-1-1.900Z" fill="currentColor" stroke="none"/>',
+31     envia: '<path d="M21 3L10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500Z"/>',
+32     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.100"/>',
+33     alerta: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.400v.100"/>',
+34     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+35     lista: '<path d="M9 6.500h11M9 12h11M9 17.500h11"/><path d="M4 6.500h.100M4 12h.100M4 17.500h.100" stroke-width="3"/>',
+36     toque: '<path d="M9 11.500V5.200a1.700 1.700 0 0 1 3.400 0v5.300l4.700 1c1.200.300 2 1.400 1.800 2.600l-.700 4.200a2.500 2.500 0 0 1-2.500 2.200h-4a3 3 0 0 1-2.500-1.300L5.500 13.800a1.500 1.500 0 0 1 2.300-1.900Z"/>',
+37     salva: '<path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'
+38   };
+39   var FATOS = [I.lista, I.relogio, I.toque, I.salva];
+41   var esc = function (v) {
+42     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+43       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+44     });
+45   };
+47   var B = window.BRIEFING;
+48   if (!B || !Array.isArray(B.etapas) || !B.etapas.length) {
+49     panel.innerHTML = '<h2>Formul�rio indispon�vel</h2><p>N�o foi poss�vel carregar as perguntas. Recarregue a p�gina ou fale com a equipe ' + BRAND + '.</p>';
+50     nav.hidden = true;
+51     return;
+52   }
+53   var S = B.etapas.slice();
+54   if (!S[S.length - 1].review) S.push({ t: 'Revisar e enviar', review: true });
+55   var STEPS = S.filter(function (s) { return s.f; });
+56   var FIELDS = [];
+57   STEPS.forEach(function (s) { s.f.forEach(function (f) { FIELDS.push(f); }); });
+58   var byId = {};
+59   FIELDS.forEach(function (f) { byId[f.id] = f; });
+61   /* ---------- Cliente (?c=nome-do-cliente) ---------- */
+62   function slug(v) {
+63     return String(v || '').toLowerCase().normalize('NFD').replace(/['-?]/g, '')
+64       .replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+65   }
+66   var cliente = '';
+67   try { cliente = slug(new URLSearchParams(location.search).get('c')); } catch (e) {}
+68   var clienteNome = cliente ? cliente.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ') : '';
+70   document.title = (clienteNome ? 'Briefing � ' + clienteNome : 'Briefing') + ' � ' + BRAND;
+71   document.getElementById('who').textContent = clienteNome;
+73   /* ---------- Marca da cliente no topo e na abertura ----------
+74    * A p�gina veste a marca de quem responde. Para uma cliente nova, acrescente uma linha aqui com o
+75    * mesmo nome usado em ?c= ; `logo` (imagem quadrada em img/) � opcional. Sem cadastro, usa o nome do link. */
+76   var MARCAS = {
+77     'lumiere-bronze': { l1: 'Lumi�re', l2: 'Bronze', logo: 'img/lumiere-logo.jpg' },
+78     'lumiere': { l1: 'Lumi�re', l2: 'Bronze', logo: 'img/lumiere-logo.jpg' }
+79   };
+80   var marca = MARCAS[cliente];
+81   if (!marca) {
+82     var pal = clienteNome.split(' ');
+83     marca = clienteNome ? { l1: pal.length > 1 ? pal.slice(0, -1).join(' ') : pal[0], l2: pal.length > 1 ? pal[pal.length - 1] : '' } : { l1: 'Briefing', l2: '' };
+84   }
+85   var marcaNome = marca.l1 + (marca.l2 ? ' ' + marca.l2 : '');
+86   document.getElementById('marca-1').textContent = marca.l1;
+87   document.getElementById('marca-2').textContent = marca.l2;
+88   document.getElementById('marca-g1').textContent = marca.l1;
+89   document.getElementById('marca-g2').textContent = marca.l2;
+90   if (marca.logo) { var selo = document.getElementById('selo-img'); selo.src = marca.logo; selo.alt = marcaNome; }
+91   else document.body.classList.add('sem-logo');
+93   /* ---------- Intro (cabe�alho) ---------- */
+94   var intro = B.intro || {};
+96   if (intro.titulo) document.getElementById('intro-t').innerHTML = esc(intro.titulo).replace(/(^|\s)(espa�o)(?=\s|$)/, '$1<em>$2</em>');
+97   if (intro.texto) document.getElementById('intro-p').textContent = intro.texto;
+98   document.getElementById('intro-l').innerHTML = (intro.itens || []).map(function (x, i) { return '<li><span class="ic">' + svg(FATOS[i % FATOS.length], 22) + '</span><span>' + esc(x) + '</span></li>'; }).join('');
+99   var eyebrow = document.querySelector('#hero-txt .eyebrow');
+100   if (eyebrow && clienteNome) eyebrow.textContent = 'Briefing � ' + marcaNome;
+101   var ajuda = document.getElementById('ajuda');
+102   if (ajuda && WHATSAPP) { ajuda.href = 'https://wa.me/' + WHATSAPP; ajuda.hidden = false; }
+104   /* ---------- Estado e rascunho (localStorage, um por cliente) ---------- */
+105   var KEY = 'briefing-chargeplus-v1:' + (cliente || 'geral');
+106   var st = { i: 0, a: {}, sent: null };
+107   try {
+108     var saved = JSON.parse(localStorage.getItem(KEY));
+109     if (saved && saved.a && typeof saved.a === 'object') {
+110       st.a = saved.a; st.sent = saved.sent || null;
+111       st.i = Math.max(0, Math.min(S.length - 1, +saved.i || 0));
+112     }
+113   } catch (e) {}
+115   var val = function (id) { var v = st.a[id]; return Array.isArray(v) ? v.join(', ') : String(v || '').trim(); };
+116   var done = function (s) { return s.f && s.f.some(function (f) { return val(f.id); }); };
+117   var filled = function () { return FIELDS.filter(function (f) { return val(f.id); }).length; };
+118   var total = FIELDS.length;
+119   var tm = null;
+120   function save() {
+121     clearTimeout(tm); tm = null;
+122     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+123     var el = document.getElementById('sv');
+124     if (el) el.textContent = 'Salvo neste aparelho';
+125     drawNav();
+126   }
+127   function motion() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+129   /* ---------- Valida��o ---------- */
+130   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+131   var isEmail = function (f) { return f.id === 'email' || f.tipo === 'email'; };
+132   var isTel = function (f) { return f.id === 'tel' || f.tipo === 'tel'; };
+133   function isReq(f) { return !!f.req || f.id === LGPD_ID; }
+134   function fieldError(f) {
+135     var v = val(f.id);
+136     if (f.id === LGPD_ID && v !== LGPD_OK) return 'Para enviar, marque "' + LGPD_OK + '" na autoriza��o de uso dos dados.';
+137     if (f.req && !v) return (f.k === 'one' || f.k === 'multi') ? 'Escolha pelo menos uma op��o.' : 'Campo obrigat�rio.';
+138     if (v && isEmail(f) && !EMAIL_RE.test(v)) return 'Confira o e-mail (ex.: nome@empresa.com.br).';
+139     if (v && isTel(f)) { var d = v.replace(/\D/g, ''); if (d.length < 10 || d.length > 13) return 'Informe o n�mero com DDD (ex.: (11) 98765-4321).'; }
+140     return '';
+141   }
+142   function stepErrors(s) {
+143     return (s.f || []).map(function (f) { return { f: f, m: fieldError(f) }; }).filter(function (x) { return x.m; });
+144   }
+145   function firstInvalidStep() {
+146     for (var i = 0; i < S.length; i++) if (S[i].f && stepErrors(S[i]).length) return i;
+147     return -1;
+148   }
+150   function invalidTarget(f) { return (f.k === 'one' || f.k === 'multi') ? document.getElementById('fs-' + f.id) : document.getElementById(f.id); }
+151   function setError(f, m) {
+152     var e = document.getElementById('err-' + f.id), t = invalidTarget(f);
+153     if (e) e.textContent = m || '';
+154     if (t) { if (m) t.setAttribute('aria-invalid', 'true'); else t.removeAttribute('aria-invalid'); }
+155   }
+157   function showErrors(s) {
+158     var errs = stepErrors(s);
+159     (s.f || []).forEach(function (f) { setError(f, ''); });
+160     errs.forEach(function (x) { setError(x.f, x.m); });
+161     if (errs.length) {
+162       var f = errs[0].f;
+163       var target = document.getElementById(f.id) || document.getElementById(f.id + '-0');
+164       if (target) {
+165         target.focus({ preventScroll: true });
+166         target.closest('.f').scrollIntoView({ block: 'center', behavior: motion() });
+167       }
+168     }
+169     return errs.length === 0;
+170   }
+172   /* ---------- Renderiza��o ---------- */
+173   function drawNav() {
+174     var pct = Math.round(filled() / (total || 1) * 100);
+175     nav.innerHTML = '<div class="etapas">' + S.map(function (s, i) {
+176       var ok = done(s) && i !== st.i;
+177       return '<button type="button" data-i="' + i + '" class="' + (done(s) ? 'ok' : '') + '"' + (i === st.i ? ' aria-current="step"' : '') +
+178         ' aria-label="Etapa ' + (i + 1) + ' de ' + S.length + ': ' + esc(s.t) + (done(s) ? ' (com respostas)' : '') + '">' +
+179         '<span class="n">' + (ok ? svg(I.check, 16, 3) : i + 1) + '</span><span class="t">' + esc(s.t) + '</span></button>';
+180     }).join('') + '</div>' +
+181       '<div class="resumo"><p class="num"><span>Respostas</span><span><strong>' + filled() + '</strong> de ' + total + '</span></p>' +
+182       '<div class="bar"><b style="width:' + pct + '%"></b></div></div>';
+183     var prog = document.getElementById('prog');
+184     if (prog) prog.style.width = pct + '%';
+185   }
+186   function field(f) {
+187     var v = st.a[f.id];
+188     var h = f.h ? '<p class="hint" id="h-' + f.id + '">' + esc(f.h) + '</p>' : '';
+189     var req = isReq(f) ? '<span class="req" aria-hidden="true">*</span><span class="sr"> (obrigat�rio)</span>' : '';
+190     var err = '<p class="err" id="err-' + f.id + '" aria-live="polite"></p>';
+191     var ouvir = '<button type="button" class="ouvir" data-ouvir="' + f.id + '" aria-label="Ouvir esta pergunta" title="Ouvir esta pergunta"><i>' + svg(I.som, 18, 2, 'i-som') + svg(I.stop, 18, 2, 'i-stop') + '</i></button>';
+192     var desc = ' aria-describedby="err-' + f.id + (f.h ? ' h-' + f.id : '') + '"';
+193     if (f.k === 'multi' || f.k === 'one') {
+194       var type = f.k === 'multi' ? 'checkbox' : 'radio';
+195       var sel = Array.isArray(v) ? v : (v ? [v] : []);
+196       var maior = Math.max.apply(null, (f.o || ['']).map(function (o) { return o.length; }));
+198       var curtas = (f.o || []).filter(function (o) { return o.length <= 10; }).length;
+199       var mista = maior > 10 && (f.o || []).length >= 4 && curtas / f.o.length >= 0.7;
+200       var grade = (maior <= 10 || mista) ? 'g-s' : (maior <= 34 ? 'g-m' : 'g-l');
+202       return '<div class="f" data-f="' + f.id + '" id="fs-' + f.id + '" role="' + (f.k === 'one' ? 'radiogroup' : 'group') + '" aria-labelledby="q-' + f.id + '"' + desc + (isReq(f) && f.k === 'one' ? ' aria-required="true"' : '') + '>' +
+203         '<div class="f-top"><span class="q" id="q-' + f.id + '">' + esc(f.l) + req + '</span>' + ouvir + '</div>' + h +
+204         '<div class="ops ctl ' + grade + '">' + (f.o || []).map(function (o, j) {
+205           return '<label class="op' + (mista && o.length > 10 ? ' larga' : '') + '"><input type="' + type + '" name="' + f.id + '" id="' + f.id + '-' + j + '" value="' + esc(o) + '"' + (sel.indexOf(o) > -1 ? ' checked' : '') + '><span class="cx"><span class="mk">' + (type === 'radio' ? '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="currentColor"/></svg>' : svg(I.check, 14, 3.500)) + '</span><span>' + esc(o) + '</span></span></label>';
+206         }).join('') + '</div>' + err + '</div>';
+207     }
+208     var attrs = ' id="' + f.id + '"' + desc + (isReq(f) ? ' aria-required="true"' : '');
+209     var tag;
+210     if (f.k === 'area') tag = '<textarea' + attrs + '>' + esc(v || '') + '</textarea>';
+211     else {
+212       var t = 'text', extra = ' autocomplete="off"';
+213       if (isEmail(f)) { t = 'email'; extra = ' autocomplete="email" inputmode="email"'; }
+214       if (isTel(f)) { t = 'tel'; extra = ' autocomplete="tel" inputmode="tel"'; }
+215       tag = '<input type="' + t + '"' + attrs + extra + ' value="' + esc(v || '') + '">';
+216     }
+217     return '<div class="f" data-f="' + f.id + '"><div class="f-top"><label class="q" for="' + f.id + '">' + esc(f.l) + req + '</label>' + ouvir + '</div>' + h + '<div class="ctl">' + tag + '</div>' + err + '</div>';
+218   }
+219   function text() {
+220     var titulo = val('nome') || clienteNome || 'cliente';
+221     var lines = ['*Briefing ' + BRAND + ' - ' + titulo + '*'];
+222     if (cliente) lines.push('Cliente: ' + cliente);
+223     lines.push('');
+224     STEPS.forEach(function (s) {
+225       lines.push('*' + s.t + '*');
+226       s.f.forEach(function (f) { lines.push(' ' + f.l + ' ' + (val(f.id) || '-')); });
+227       lines.push('');
+228     });
+229     return lines.join('\n');
+230   }
+231   function waHref() { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text()); }
+233   function draw() {
+234     var s = S[st.i];
+235     if (s.review && st.sent) return drawSent();
+236     if (s.review) {
+237       var bad = firstInvalidStep();
+238       var miss = total - filled();
+239       panel.innerHTML = '<p class="eyebrow">Etapa ' + (st.i + 1) + ' de ' + S.length + '</p><h2 tabindex="-1">Revise suas respostas</h2>' +
+240         '<div class="lede-e" id="rev-txt">Confira abaixo. Para corrigir algo, toque em <b>Editar</b> na etapa correspondente. ' +
+241         (ENDPOINT ? 'Quando estiver tudo certo, toque em <b>Enviar respostas</b>.' : 'Quando estiver tudo certo, envie pelo WhatsApp: a mensagem j� vai montada, � s� escolher a conversa e mandar.') + '</div>' +
+242         '<div class="sum">' + STEPS.map(function (x) {
+243           var k = S.indexOf(x);
+244           return '<section class="bloco"><div class="bloco-h"><h3><span class="n">' + (k < 9 ? '0' : '') + (k + 1) + '</span>' + esc(x.t) + '</h3>' +
+245             '<button class="btn t" type="button" data-go="' + k + '" aria-label="Editar a etapa ' + esc(x.t) + '">' + svg(I.lapis, 16) + 'Editar</button></div><dl>' + x.f.map(function (f) {
+246             var v = val(f.id);
+247             return '<div class="it"><dt>' + esc(f.l) + '</dt><dd>' + (v ? esc(v) : (isReq(f) ? '<span class="miss">' + svg(I.alerta, 18) + 'Obrigat�rio, sem resposta</span>' : '<span class="empty">Sem resposta</span>')) + '</dd></div>';
+248           }).join('') + '</dl></section>';
+249         }).join('') + '</div>' +
+250         (bad > -1 ? '<p class="note miss">' + svg(I.alerta, 20) + '<span>Falta completar campos obrigat�rios na etapa "' + esc(S[bad].t) + '".</span></p>' :
+251           (miss ? '<p class="note">' + svg(I.info, 20) + '<span>Faltam ' + miss + ' respostas opcionais. Pode enviar assim mesmo: completamos juntos na conversa.</span></p>' : '')) +
+252         '<div class="hp" aria-hidden="true"><label>N�o preencha este campo<input type="text" id="hp_site" tabindex="-1" autocomplete="off"></label></div>' +
+253         '<div class="row"><button class="btn t" type="button" id="back">' + svg(I.volta, 18) + 'Voltar</button>' +
+254         '<span class="acts"><button class="btn" type="button" id="copy">' + svg(I.copia, 18) + 'Copiar respostas</button>' +
+255         '<a class="btn' + (ENDPOINT ? '' : ' p') + '" id="wa" href="' + esc(waHref()) + '" target="_blank" rel="noopener">' + svg(I.zap, 20) + 'Enviar pelo WhatsApp</a>' +
+256         (ENDPOINT ? '<button class="btn p" type="button" id="send">' + svg(I.envia, 18) + 'Enviar respostas</button>' : '') + '</span></div>' +
+257         '<p id="msg" role="status"></p><textarea id="out" readonly aria-label="Respostas para copiar"></textarea>';
+258     } else {
+259       panel.innerHTML = '<p class="eyebrow">Etapa ' + (st.i + 1) + ' de ' + S.length + '</p><h2 tabindex="-1">' + esc(s.t) + '</h2>' +
+260         (s.why ? '<div class="lede-e" id="etapa-txt">' + s.why + '</div>' : '') +
+261         (s.f.some(isReq) ? '<p class="obrig">Perguntas com <span class="req">*</span> s�o obrigat�rias.</p>' : '') +
+262         s.f.map(field).join('') +
+263         '<div class="row">' + (st.i ? '<button class="btn t" type="button" id="back">' + svg(I.volta, 18) + 'Voltar</button>' : '<span></span>') +
+264         '<button class="btn p" type="button" id="next">' + (st.i === S.length - 2 ? 'Revisar respostas' : 'Continuar') + svg(I.seta, 18, 2.400, 'seta') + '</button></div>' +
+265         '<p class="saved" id="sv">As respostas ficam salvas neste aparelho</p>';
+266     }
+267     drawNav();
+268     avisa(s.review ? 'revisao' : 'etapa');
+269   }
+271   var ultimaTela = '';
+272   function avisa(tipo) {
+273     var tela = tipo + ':' + st.i;
+274     panel.dataset.tipo = tipo; panel.dataset.i = st.i;
+275     if (tela !== ultimaTela) { panel.classList.remove('entra'); void panel.offsetWidth; panel.classList.add('entra'); }
+276     var mudou = tela !== ultimaTela; ultimaTela = tela;
+277     try { document.dispatchEvent(new CustomEvent('briefing:etapa', { detail: { tipo: tipo, i: st.i, mudou: mudou } })); } catch (e) {}
+278   }
+279   function drawSent() {
+280     panel.innerHTML = '<div class="sucesso" id="sucesso"><div class="selo">' + svg(I.check, 36, 2) + '</div><p class="script" aria-hidden="true">Tudo certo</p>' +
+281       '<h2 tabindex="-1">Recebemos suas respostas</h2>' +
+282       '<p class="lede-e">Obrigado! A equipe ' + BRAND + ' vai analisar o briefing e entrar em contato em breve.</p>' +
+283       '<p class="quando">' + svg(I.relogio, 16) + 'Enviado em ' + esc(new Date(st.sent).toLocaleString('pt-BR')) + '.</p></div>' +
+284       '<div class="row"><button class="btn" type="button" id="edit">' + svg(I.lapis, 18) + 'Editar respostas</button>' +
+285       '<span class="acts"><a class="btn" id="wa" href="' + esc(waHref()) + '" target="_blank" rel="noopener">' + svg(I.zap, 20) + 'Avisar pelo WhatsApp</a></span></div>' +
+286       '<p id="msg" role="status"></p>';
+287     drawNav();
+288     avisa('enviado');
+289   }
+290   function focusTitle() { var h = panel.querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
+291   function go(i, focus) {
+292     st.i = Math.max(0, Math.min(S.length - 1, i));
+293     save(); draw();
+294     panel.scrollIntoView({ block: 'start', behavior: motion() });
+295     if (focus !== false) focusTitle();
+296   }
+298   function jumpToErrors(k) { if (k !== st.i) go(k, false); showErrors(S[k]); }
+300   function goForward(i) {
+301     for (var k = 0; k < i; k++) if (S[k].f && stepErrors(S[k]).length) { jumpToErrors(k); return; }
+302     go(i);
+303   }
+304   function validateAll() {
+305     var bad = firstInvalidStep();
+306     if (bad < 0) return true;
+307     jumpToErrors(bad);
+308     return false;
+309   }
+311   /* ---------- Envio ---------- */
+312   function payload() {
+313     var r = {}, labels = {};
+314     FIELDS.forEach(function (f) { r[f.id] = val(f.id); labels[f.id] = f.l; });
+315     return {
+316       cliente: cliente || 'geral',
+317       enviadoEm: new Date().toISOString(),
+318       pagina: location.origin + location.pathname,
+319       respostas: r,
+320       rotulos: labels
+321     };
+322   }
+323   function msg(t, bad) { var m = document.getElementById('msg'); if (m) { m.textContent = t; m.className = bad ? 'bad' : ''; } }
+325   function send(btn) {
+326     if (!validateAll()) return;
+327     var hp = document.getElementById('hp_site');
+328     if (hp && hp.value) return; // campo-armadilha preenchido: provavelmente rob�
+329     btn.disabled = true; btn.textContent = 'Enviando.'; msg('');
+330     var ctrl = window.AbortController ? new AbortController() : null;
+331     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+334     fetch(ENDPOINT, {
+335       method: 'POST', mode: 'no-cors', cache: 'no-store', redirect: 'follow',
+336       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+337       body: JSON.stringify(payload()),
+338       signal: ctrl ? ctrl.signal : undefined
+339     }).then(function () {
+340       clearTimeout(timer);
+341       st.sent = Date.now(); save(); drawSent(); focusTitle();
+342     }).catch(function () {
+343       clearTimeout(timer);
+344       btn.disabled = false; btn.textContent = 'Tentar de novo';
+345       msg('N�o conseguimos enviar agora. Envie pelo WhatsApp ou copie as respostas e mande para a nossa equipe.', true);
+346       var wa = document.getElementById('wa'); if (wa) wa.classList.add('p');
+347     });
+348   }
+350   /* ---------- Eventos ---------- */
+351   panel.addEventListener('input', function (e) {
+352     var t = e.target, id;
+353     if (t.id === 'hp_site' || t.id === 'out') return;
+354     if (t.type === 'checkbox') { id = t.name; st.a[id] = Array.prototype.map.call(panel.querySelectorAll('input[name="' + id + '"]:checked'), function (x) { return x.value; }); }
+355     else if (t.type === 'radio') { id = t.name; st.a[id] = t.value; }
+356     else if (t.id && byId[t.id]) { id = t.id; st.a[id] = t.value; }
+357     else return;
+358     st.sent = null; // editou: precisa enviar de novo
+359     var e2 = document.getElementById('err-' + id);
+360     if (e2 && e2.textContent && !fieldError(byId[id])) setError(byId[id], '');
+361     clearTimeout(tm); tm = setTimeout(save, 400);
+362   });
+363   panel.addEventListener('click', function (e) {
+364     var el = e.target.closest('button,a');
+365     var id = el && el.id;
+366     if (el && el.dataset.go) { go(+el.dataset.go); return; }
+367     if (!id) return;
+368     if (id === 'next') { if (showErrors(S[st.i])) go(st.i + 1); }
+369     else if (id === 'back') go(st.i - 1);
+370     else if (id === 'edit') { st.sent = null; go(0); }
+371     else if (id === 'send') send(el);
+372     else if (id === 'wa') {
+373       if (!st.sent && !validateAll()) { e.preventDefault(); return; }
+374       el.href = waHref();
+375     } else if (id === 'copy') {
+376       var out = text();
+377       var ok = function () { msg('Respostas copiadas. Cole na conversa com a nossa equipe.'); };
+378       var manual = function () { var o = document.getElementById('out'); o.style.display = 'block'; o.value = out; o.select(); msg('Selecione o texto abaixo e copie manualmente.'); };
+379       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).then(ok, manual);
+380       else manual();
+381     }
+382   });
+383   nav.addEventListener('click', function (e) {
+384     var b = e.target.closest('button'); if (!b) return;
+385     var i = +b.dataset.i;
+386     if (i <= st.i) go(i); else goForward(i);
+387   });
+388   window.addEventListener('pagehide', function () { if (tm) save(); });
+390   draw();
+391 })();
+1 /* Configura��o do briefing ChargePlus. Edite s� os valores entre aspas.
+2  *
+3  * ENDPOINT: URL do Web App do Google Apps Script (termina em /exec), gerada ao implantar apps-script.gs.
+4  *   Ex.: 'https://script.google.com/macros/s/AKfycb.../exec'
+5  *   Vazio = n�o h� envio autom�tico; a p�gina oferece s� "Enviar pelo WhatsApp" e "Copiar respostas".
+6  *
+7  * WHATSAPP: n�mero da ChargePlus que recebe as respostas, com DDI e DDD, s� d�gitos.
+8  *   Ex.: '5511987654321'
+9  *   Vazio = o WhatsApp abre e a pessoa escolhe a conversa.
+10  */
+11 window.CONFIG = {
+12   ENDPOINT: '',
+13   WHATSAPP: '5561998307744'
+14 };
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines leitura.js; Read-Lines index.html; Get-Content vercel.json; Get-Content audio/manifest.json -TotalCount 7' in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 260ms:
+1 /* Leitura guiada do briefing (narra��o).
+2  *
+3  * Voz: �udios pr�-gravados em audio/*.mp3, listados em audio/manifest.json:
+4  *   { "intro": {"src":"audio/intro.mp3","texto":"..."}, "etapa-0": {...}, "q-<idDoCampo>": {...}, "revisao": {...}, "enviado": {...} }
+5  * Regras de reserva:
+6  *   - trecho que n�o est� no manifest, ou cujo mp3 n�o carrega: � pulado;
+7  *   - manifest inteiro indispon�vel (ou nenhum mp3 carregando): usa a voz do aparelho (speechSynthesis, pt-BR)
+8  *     com os mesmos textos da tela.
+9  * A p�gina funciona normalmente sem este arquivo: ele s� acrescenta o convite de abertura e o player.
+10  */
+11 (function () {
+12   'use strict';
+14   var B = window.BRIEFING;
+15   var panel = document.getElementById('panel');
+16   var hero = document.getElementById('hero');
+17   if (!B || !Array.isArray(B.etapas) || !panel || !hero || !panel.dataset.tipo) return;
+19   var KEY = 'briefing-chargeplus-leitura-v2';      // 'voz' | 'ler'
+20   var KEY_VEL = 'briefing-chargeplus-leitura-vel';
+21   var VELS = [1, 1.25, 0.85];
+22   var VEL_NOME = { '1': 'normal', '1.25': 'mais r�pida', '0.85': 'mais lenta' };
+23   var body = document.body;
+24   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+25   var podeAudio = !!window.Audio;
+27   var S = B.etapas;
+28   var N = S[S.length - 1].review ? S.length : S.length + 1;
+30   function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+31   function gravar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+32   function suave() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+33   function semTags(t) { var d = document.createElement('div'); d.innerHTML = String(t || ''); return d.textContent.replace(/\s+/g, ' ').trim(); }
+34   function ponto(t) { t = String(t || '').trim(); return t ? (/[.!?:.]$/.test(t) ? t : t + '.') : ''; }
+35   function lista(arr) { return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join('; ') + '; ou ' + arr[arr.length - 1]; }
+37   /* ---------- Manifest ---------- */
+38   var manifest = null;     // objeto quando carregou; false quando falhou
+39   var modo = '';           // 'audio' | 'tts' | '' (nenhuma voz dispon�vel)
+40   var pronto = fetch('audio/manifest.json', { cache: 'no-cache' })
+41     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+42     .then(function (j) { if (!j || typeof j !== 'object') throw 0; manifest = j; })
+43     .catch(function () { manifest = false; })
+44     .then(function () {
+45       modo = (manifest && podeAudio) ? 'audio' : (synth ? 'tts' : '');
+46       if (!modo) body.classList.add('sem-voz');
+47     });
+49   /* ---------- Roteiro: trechos da tela atual ---------- */
+50   function campo(id) {
+51     for (var i = 0; i < S.length; i++) for (var j = 0; S[i].f && j < S[i].f.length; j++) if (S[i].f[j].id === id) return S[i].f[j];
+52     return null;
+53   }
+54   function textoCampo(f) {
+55     var t = ponto(f.l) + (f.req ? ' Obrigat�ria.' : '') + (f.h ? ' ' + ponto(f.h) : '');
+56     if (f.k === 'multi') t += ' Voc� pode marcar mais de uma op��o: ' + lista(f.o) + '.';
+57     else if (f.k === 'one') t += (f.o.length > 1 ? ' As op��es s�o: ' + lista(f.o) + '.' : ' Para aceitar, toque em ' + f.o[0] + '.');
+58     else t += ' Toque no campo e escreva.';
+59     return t;
+60   }
+61   function trechoIntro() {
+62     var i = B.intro || {};
+63     return {
+64       key: 'intro', tela: 'abertura', titulo: 'Boas-vindas',
+65       el: function () { return document.getElementById('hero-txt'); },
+66       texto: function () { return 'Ol�! ' + ponto(i.titulo) + ' ' + ponto(i.texto) + ' ' + (i.itens || []).map(ponto).join(' '); }
+67     };
+68   }
+69   function trechoCampo(f) {
+70     return {
+71       key: 'q-' + f.id, tela: 'form', titulo: f.l,
+72       el: function () { return panel.querySelector('[data-f="' + f.id + '"]'); },
+73       texto: function () { return textoCampo(f); }
+74     };
+75   }
+76   function roteiro() {
+77     var tipo = panel.dataset.tipo, i = +panel.dataset.i || 0, r = [];
+78     if (tipo === 'etapa' && S[i] && S[i].f) {
+79       r.push({
+80         key: 'etapa-' + i, tela: 'form', titulo: S[i].t,
+81         el: function () { return panel.querySelector('h2'); },
+82         texto: function () { return 'Etapa ' + (i + 1) + ' de ' + N + ': ' + ponto(S[i].t) + ' ' + semTags(S[i].why); }
+83       });
+84       S[i].f.forEach(function (f) { r.push(trechoCampo(f)); });
+85     } else if (tipo === 'revisao') {
+86       r.push({
+87         key: 'revisao', tela: 'form', titulo: 'Revise suas respostas',
+88         el: function () { return panel.querySelector('h2'); },
+89         texto: function () { var p = document.getElementById('rev-txt'); return 'Revise suas respostas. ' + (p ? p.textContent : ''); }
+90       });
+91     } else if (tipo === 'enviado') {
+92       r.push({
+93         key: 'enviado', tela: 'form', titulo: 'Respostas recebidas',
+94         el: function () { return document.getElementById('sucesso'); },
+95         texto: function () { var p = document.getElementById('sucesso'); return p ? p.textContent : ''; }
+96       });
+97     }
+98     return r;
+99   }
+101   /* ---------- Estado do player ---------- */
+102   var fila = [], pos = 0;
+103   var ativo = false;        // player aberto (leitura guiada ligada)
+104   var tocando = false;
+105   var esperando = false;    // pausou porque a cliente est� respondendo
+106   var fim = false;          // acabou a fila da etapa
+107   var solo = null;          // bot�o "ouvir esta pergunta" fora da leitura guiada
+108   var parar1 = false;       // dentro da leitura guiada: tocar s� este trecho e pausar
+109   var vel = +ler(KEY_VEL) || 1; if (VELS.indexOf(vel) < 0) vel = 1;
+110   var audio = podeAudio ? new Audio() : null;
+111   var ficha = 0;            // invalida callbacks de trechos antigos
+112   var okAudio = 0, falhas = 0;
+113   var marcado = null;
+115   /* ---------- Interface ---------- */
+116   function ic(d, s, extra) {
+117     return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"' + (extra || '') + '>' + d + '</svg>';
+118   }
+119   var pl = document.createElement('div');
+120   pl.className = 'pl'; pl.id = 'pl'; pl.hidden = true;
+121   pl.setAttribute('role', 'region'); pl.setAttribute('aria-label', 'Narra��o guiada');
+122   pl.innerHTML =
+123     '<div class="pl-info"><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+124     '<div class="pl-txt"><span class="pl-k"><span id="pl-k">Narra��o</span><span id="pl-n"></span></span><strong class="pl-t" id="pl-t"></strong></div>' +
+125     '<button type="button" class="pl-b" id="pl-x" aria-label="Encerrar a narra��o" title="Encerrar a narra��o">' + ic('<path d="M6 6l12 12M18 6L6 18"/>', 20) + '</button></div>' +
+126     '<div class="pl-bar" id="pl-bar" role="progressbar" aria-label="Progresso do trecho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b></b></div>' +
+127     '<div class="pl-ctl">' +
+128     '<button type="button" class="pl-b pl-vel" id="pl-vel"></button>' +
+129     '<button type="button" class="pl-b" id="pl-prev" aria-label="Trecho anterior" title="Trecho anterior">' + ic('<path d="M18.500 6.500v11L9.500 12Z" fill="currentColor"/><path d="M6 6v12"/>') + '</button>' +
+130     '<button type="button" class="pl-play" id="pl-play">' + ic('<path d="M8 5.500v13l11-6.500Z" fill="currentColor"/>', 24, ' class="i-play"') + ic('<path d="M8.500 6v12M15.500 6v12" stroke-width="3"/>', 24, ' class="i-pause"') + '<span class="rot" id="pl-rot"></span></button>' +
+131     '<button type="button" class="pl-b" id="pl-next" aria-label="Pr�ximo trecho" title="Pr�ximo trecho">' + ic('<path d="M5.500 6.500v11l9-5.500Z" fill="currentColor"/><path d="M18 6v12"/>') + '</button>' +
+132     '<button type="button" class="pl-b" id="pl-rep" aria-label="Repetir a etapa desde o come�o" title="Repetir a etapa">' + ic('<path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4.500v4.500h4.500"/>') + '</button>' +
+133     '</div>';
+134   body.appendChild(pl);
+135   var $ = function (id) { return document.getElementById(id); };
+136   var elK = $('pl-k'), elT = $('pl-t'), elBar = $('pl-bar'), elPlay = $('pl-play'), elRot = $('pl-rot'), elVel = $('pl-vel');
+137   var topo = $('guia-toggle'), topoT = $('guia-toggle-t');
+139   function barra(p) {
+140     p = Math.max(0, Math.min(1, p || 0));
+141     elBar.firstChild.style.width = (p * 100).toFixed(1) + '%';
+142     elBar.setAttribute('aria-valuenow', Math.round(p * 100));
+143   }
+144   function pinta() {
+145     var t = fila[pos];
+146     pl.classList.toggle('tocando', tocando);
+147     elK.textContent = tocando ? 'Narra��o' : (fim ? 'Fim desta etapa' : (esperando ? 'Sua vez' : 'Pausada'));
+148     $('pl-n').textContent = fila.length ? 'Trecho ' + (pos + 1) + ' de ' + fila.length : '';
+149     elT.textContent = fim ? 'Responda e toque em Continuar' : (t ? t.titulo : '');
+150     var rot = tocando ? '' : (fim ? 'Ouvir de novo' : (esperando ? 'Continuar' : ''));
+151     elRot.textContent = rot;
+152     elPlay.classList.toggle('txt', !!rot);
+153     elPlay.setAttribute('aria-label', tocando ? 'Pausar a narra��o' : (fim ? 'Ouvir a etapa de novo' : 'Continuar a narra��o'));
+154     $('pl-prev').disabled = pos <= 0;
+155     $('pl-next').disabled = pos >= fila.length - 1;
+156     elVel.textContent = String(vel).replace('.', ',') + '�';
+157     elVel.setAttribute('aria-label', 'Velocidade da voz: ' + VEL_NOME[String(vel)] + '. Toque para mudar');
+158     elVel.title = 'Velocidade da voz';
+159     if (topo) { topo.setAttribute('aria-pressed', ativo ? 'true' : 'false'); topoT.textContent = ativo ? 'Ouvindo' : 'Ouvir'; }
+160   }
+161   function marca(el) {
+162     if (marcado) marcado.classList.remove('lendo');
+163     marcado = el || null;
+164     if (!el) return;
+165     el.classList.add('lendo');
+166     var alvo = el.classList.contains('f') ? el : (el.closest('.f') || el);
+167     var r = alvo.getBoundingClientRect(), topoLivre = 80, baseLivre = innerHeight - (ativo ? pl.offsetHeight + 24 : 16);
+168     if (r.top < topoLivre || r.bottom > baseLivre) {
+169       var y = r.height > baseLivre - topoLivre ? r.top - topoLivre - 8 : r.top - topoLivre - (baseLivre - topoLivre - r.height) / 2;
+170       scrollBy({ top: y, behavior: suave() });
+171     }
+172   }
+173   function tela(nome) {
+174     var ab = nome === 'abertura';
+175     if (body.classList.contains('abertura') === ab) return;
+176     body.classList.toggle('abertura', ab);
+177     body.classList.toggle('narrando', ab);
+178     scrollTo({ top: 0, behavior: 'auto' });
+179   }
+181   /* ---------- Motor ---------- */
+182   function calar() {
+183     ficha++;
+184     if (audio) { audio.pause(); }
+185     if (synth) synth.cancel();
+186   }
+187   function proximo() {
+188     if (solo) return pararSolo();
+189     if (parar1) { parar1 = false; tocando = false; esperando = true; pos = Math.min(pos + 1, fila.length - 1); barra(0); marcaAtual(); pinta(); return; }
+190     if (pos >= fila.length - 1) {
+192       tocando = false; fim = true; barra(1); tela('form'); marca(null); pinta(); return;
+193     }
+194     pos++; toca();
+195   }
+196   function pulaFalha() {
+197     falhas++;
+199     if (!okAudio && falhas >= 2 && synth) { modo = 'tts'; pos = Math.max(0, pos - 1); return toca(); }
+200     proximo();
+201   }
+202   function marcaAtual() { var t = fila[pos]; marca(t && t.el ? t.el() : null); }
+203   function toca() {
+204     var t = fila[pos];
+205     if (!t) return;
+206     calar();
+207     var minha = ficha;
+208     fim = false; esperando = false; tocando = true; barra(0);
+209     if (!solo) tela(t.tela);
+210     marcaAtual(); pinta();
+212     if (modo === 'audio') {
+213       var m = manifest[t.key];
+214       if (!m || !m.src) { return setTimeout(function () { if (minha === ficha) proximo(); }, 0); }
+215       audio.onended = function () { if (minha === ficha) proximo(); };
+216       audio.onerror = function () { if (minha === ficha) pulaFalha(); };
+217       audio.onplaying = function () { if (minha === ficha) { okAudio++; audio.playbackRate = vel; } };
+218       audio.ontimeupdate = function () { if (minha === ficha && audio.duration) barra(audio.currentTime / audio.duration); };
+219       audio.src = m.src;
+220       audio.defaultPlaybackRate = vel; audio.playbackRate = vel;
+221       var p = audio.play();
+222       if (p && p.catch) p.catch(function (e) {
+223         if (minha !== ficha) return;
+225         if (e && e.name === 'NotAllowedError') { tocando = false; pinta(); }
+226       });
+227       return;
+228     }
+229     if (modo === 'tts') {
+230       var txt = (manifest && manifest[t.key] && manifest[t.key].texto) || t.texto();
+231       var u = new SpeechSynthesisUtterance(txt);
+232       u.lang = 'pt-BR'; u.rate = vel;
+233       var v = vozDoAparelho(); if (v) u.voice = v;
+234       u.onboundary = function (e) { if (minha === ficha && txt.length) barra(e.charIndex / txt.length); };
+235       u.onend = function () { if (minha === ficha) proximo(); };
+236       u.onerror = function (e) { if (minha === ficha && e.error !== 'canceled' && e.error !== 'interrupted') proximo(); };
+237       synth.speak(u);
+238       return;
+239     }
+240     tocando = false; pinta();
+241   }
+242   function vozDoAparelho() {
+243     var vs = synth.getVoices().filter(function (v) { return /^pt[-_]BR/i.test(v.lang); });
+244     if (!vs.length) vs = synth.getVoices().filter(function (v) { return /^pt/i.test(v.lang); });
+245     var pref = [/natural/i, /francisca/i, /google/i, /luciana/i];
+246     for (var i = 0; i < pref.length; i++) for (var j = 0; j < vs.length; j++) if (pref[i].test(vs[j].name)) return vs[j];
+247     return vs[0] || null;
+248   }
+249   function pausa(porResposta) {
+250     if (!tocando) return;
+251     tocando = false; esperando = !!porResposta;
+252     if (modo === 'audio' && audio) audio.pause();
+253     else if (synth) { ficha++; synth.cancel(); }   // pausar a voz do aparelho falha em v�rios celulares: recome�a o trecho
+254     pinta();
+255   }
+256   function continua() {
+257     if (fim) { pos = inicioEtapa(); return toca(); }
+258     if (modo === 'audio' && audio && audio.src && audio.currentTime > 0 && !audio.ended && !audio.error) {
+259       tocando = true; esperando = false; pinta();
+260       var p = audio.play(); if (p && p.catch) p.catch(function () { tocando = false; pinta(); });
+261     } else toca();
+262   }
+263   function inicioEtapa() { for (var i = 0; i < fila.length; i++) if (fila[i].tela === 'form') return i; return 0; }
+265   function abre(comIntro, tocar) {
+266     pronto.then(function () {
+267       if (!modo) { tela('form'); return; }
+268       pararSolo();
+269       ativo = true; body.classList.add('guia-on'); pl.hidden = false;
+270       fila = (comIntro ? [trechoIntro()] : []).concat(roteiro());
+271       pos = 0; fim = false; esperando = false; parar1 = false;
+272       if (tocar) toca(); else { tocando = false; tela('form'); pinta(); }
+273     });
+274   }
+275   function fecha() {
+276     calar();
+277     ativo = false; tocando = false; parar1 = false;
+278     body.classList.remove('guia-on'); pl.hidden = true;
+279     tela('form'); marca(null); pinta();
+280   }
+282   /* ---------- "Ouvir esta pergunta" ---------- */
+283   function pararSolo() {
+284     if (!solo) return;
+285     calar();
+286     solo.btn.classList.remove('tocando');
+287     solo.btn.setAttribute('aria-label', 'Ouvir esta pergunta');
+288     solo = null; tocando = false; marca(null);
+289   }
+290   function ouvirPergunta(btn) {
+291     var f = campo(btn.dataset.ouvir);
+292     if (!f) return;
+293     if (solo && solo.btn === btn) return pararSolo();
+294     pronto.then(function () {
+295       if (!modo) return;
+296       if (ativo) {
+297         for (var i = 0; i < fila.length; i++) if (fila[i].key === 'q-' + f.id) { pos = i; parar1 = true; return toca(); }
+298         return;
+299       }
+300       pararSolo();
+301       fila = [trechoCampo(f)]; pos = 0;
+302       solo = { btn: btn };
+303       btn.classList.add('tocando');
+304       btn.setAttribute('aria-label', 'Parar a leitura desta pergunta');
+305       toca();
+306     });
+307   }
+309   /* ---------- Eventos ---------- */
+310   pl.addEventListener('click', function (e) {
+311     var b = e.target.closest('button'); if (!b) return;
+312     if (b.id === 'pl-play') { if (tocando) pausa(false); else continua(); }
+313     else if (b.id === 'pl-prev') { if (pos > 0) { pos--; parar1 = false; toca(); } }
+314     else if (b.id === 'pl-next') { if (pos < fila.length - 1) { pos++; parar1 = false; toca(); } }
+315     else if (b.id === 'pl-rep') { pos = inicioEtapa(); parar1 = false; toca(); }
+316     else if (b.id === 'pl-x') { gravar(KEY, 'ler'); fecha(); }
+317     else if (b.id === 'pl-vel') {
+318       vel = VELS[(VELS.indexOf(vel) + 1) % VELS.length]; gravar(KEY_VEL, String(vel));
+319       if (modo === 'audio' && audio) { audio.defaultPlaybackRate = vel; audio.playbackRate = vel; }
+320       else if (tocando) toca();
+321       pinta();
+322     }
+323   });
+324   panel.addEventListener('click', function (e) {
+325     var b = e.target.closest('.ouvir'); if (b) ouvirPergunta(b);
+326   });
+328   panel.addEventListener('input', function (e) {
+329     if (e.target.id === 'hp_site' || e.target.id === 'out') return;
+330     if (solo) return pararSolo();
+331     if (ativo && tocando) pausa(true);
+332   });
+334   document.addEventListener('briefing:etapa', function (e) {
+335     marcado = null;
+336     if (solo) pararSolo();
+337     if (!ativo || !e.detail || !e.detail.mudou) return;
+338     fila = roteiro(); pos = 0; parar1 = false;
+339     toca();
+340   });
+341   if (topo) {
+342     topo.hidden = false;
+343     topo.addEventListener('click', function () {
+344       if (ativo) { gravar(KEY, 'ler'); fecha(); }
+345       else { gravar(KEY, 'voz'); abre(false, true); }
+346     });
+347   }
+348   $('guia-voz').addEventListener('click', function () { gravar(KEY, 'voz'); abre(true, true); body.classList.add('narrando'); });
+349   $('guia-ler').addEventListener('click', function () {
+350     gravar(KEY, 'ler'); tela('form');
+351     var h = panel.querySelector('h2'); if (h) h.focus({ preventScroll: true });
+352   });
+353   window.addEventListener('pagehide', calar);
+355   /* ---------- Abertura ---------- */
+356   var escolha = ler(KEY);
+357   if (escolha !== 'voz' && escolha !== 'ler') body.classList.add('abertura');   // primeira visita: mostra o convite
+358   else if (escolha === 'voz') abre(false, false);                                // j� escolheu ouvir: player pronto, esperando o toque
+359   pinta();
+360 })();
+1 <!DOCTYPE html>
+2 <html lang="pt-BR">
+3 <head>
+4 <meta charset="utf-8">
+5 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+6 <meta name="robots" content="noindex, nofollow">
+7 <meta name="referrer" content="strict-origin-when-cross-origin">
+8 <meta name="theme-color" content="#2E1C12">
+9 <title>Briefing � ChargePlus</title>
+10 <meta name="description" content="Question�rio de briefing da ChargePlus.">
+11 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+12 <link rel="preload" href="fontes/playfair-display-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+13 <link rel="preload" href="fontes/jost-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+14 <link rel="stylesheet" href="css/briefing.css">
+15 </head>
+16 <body>
+18 <header class="topo">
+19  <div class="wrap">
+20   <!-- MARCA DA CLIENTE: montada pelo app.js a partir de ?c= (ver MARCAS no app.js) -->
+21   <span class="marca" id="marca"><span class="m1" id="marca-1">Briefing</span><span class="m2" id="marca-2"></span></span>
+22   <span id="who" hidden></span>
+23   <span class="esp"></span>
+24   <button type="button" class="ouvir-topo" id="guia-toggle" aria-pressed="false" hidden>
+25    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="5" height="7.5" rx="2"/><rect x="16.5" y="13" width="5" height="7.5" rx="2"/></svg>
+26    <span id="guia-toggle-t">Ouvir</span>
+27   </button>
+28  </div>
+29  <div class="prog-topo" aria-hidden="true"><b id="prog"></b></div>
+30 </header>
+32 <!-- Abertura: aparece na primeira visita (leitura.js) e durante a narra��o das boas-vindas -->
+33 <section class="hero" id="hero" aria-labelledby="intro-t">
+34  <div class="wrap">
+35   <div class="txt" id="hero-txt">
+36    <div class="selo-marca" id="selo-marca"><img id="selo-img" src="" alt="" width="104" height="104"></div>
+37    <div class="marca-g" aria-hidden="true"><span class="m1" id="marca-g1"></span><span class="m2" id="marca-g2"></span></div>
+38    <p class="eyebrow">Briefing</p>
+39    <h1 id="intro-t">Briefing</h1>
+40    <p class="lede" id="intro-p"></p>
+41    <div class="fio" aria-hidden="true"></div>
+42    <ul class="fatos" id="intro-l"></ul>
+43   </div>
+45   <div class="escolha" id="escolha">
+46    <span class="brilho" aria-hidden="true"></span>
+47    <h2>Como voc� prefere responder?</h2>
+48    <p>Escolha o jeito mais confort�vel. D� para trocar a qualquer momento.</p>
+49    <div class="opcoes">
+50     <button type="button" class="opc voz" id="guia-voz">
+51      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="5" height="7.5" rx="2"/><rect x="16.5" y="13" width="5" height="7.5" rx="2"/></svg></span>
+52      <span><strong>Ouvir com narra��o</strong><span class="d">Uma voz l� cada pergunta e as op��es. Voc� s� toca na resposta.</span></span>
+53      <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+54     </button>
+55     <button type="button" class="opc ler" id="guia-ler">
+56      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V19.900"/></svg></span>
+57      <span><strong>Ler sozinha</strong><span class="d">Voc� l� e responde no seu ritmo, sem som.</span></span>
+58      <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+59     </button>
+60    </div>
+61    <p class="obs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>Briefing confidencial. Suas respostas ficam salvas neste aparelho at� o envio.</span></p>
+62   </div>
+63  </div>
+64 </section>
+66 <main class="wrap">
+67  <aside class="lado">
+68   <h2 id="etapas-t">Etapas</h2>
+69   <nav id="nav" aria-labelledby="etapas-t"></nav>
+70  </aside>
+71  <section class="panel" id="panel" aria-live="polite">
+72   <noscript><p>Este formul�rio precisa de JavaScript ativado no navegador.</p></noscript>
+73  </section>
+74 </main>
+76 <footer class="rodape">
+77  <div class="wrap">
+78   <span class="feito">Briefing confidencial � preparado pela <img src="marca/charge-plus-logo-fundo-claro.svg" alt="Charge Plus" width="78" height="16"></span>
+79   <a class="ajuda" id="ajuda" href="#" target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.400-4.300A8.500 8.500 0 1 1 20.500 11.700Z"/></svg>Precisa de ajuda? Fale com a gente</a>
+80  </div>
+81 </footer>
+83 <!-- Ordem importa: configura��o, perguntas, script principal e por fim a narra��o -->
+84 <script src="config.js"></script>
+85 <script src="perguntas.js"></script>
+86 <script src="app.js"></script>
+87 <script src="leitura.js"></script>
+88 </body>
+89 </html>
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'" }
+      ]
+    },
+    {
+      "source": "/(config|perguntas|app).js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
+{
+ "intro": {
+  "src": "audio/intro.mp3",
+  "texto": "Olǭ! Vamos conhecer o seu espa��o de bronzeamento. Com estas respostas montamos uma proposta feita para o seu neg��cio, com nǧmeros reais e sem chute. Responda no seu ritmo: se nǜo souber algo agora, deixe em branco ou dǦ uma estimativa. A gente completa junto na conversa. 6 etapas curtas. Cerca de 12 minutos. Quase tudo Ǹ s�� tocar na op��ǜo. Salva sozinho neste aparelho."
+ },
+ "etapa-0": {
+  "src": "audio/etapa-0.mp3",
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines css/briefing.css | Select-String '"'focus|--[\\w-]+:|\\.mk|\\.cx|url\\(|abertura|narrando|\\.ctl input'; Read-Lines perguntas.js | Select-String 'lgpd|req:|email|tel'; Get-Content -Encoding UTF8 audio/manifest.json -Tail 14; Get-ChildItem audio/*.mp3 | Measure-Object; Get-Content C:/Users/Valmer/.codex/plugins/cache/claude-cowork/engineering/1.2.0/skills/code-review/SKILL.md,C:/Users/Valmer/.codex/plugins/cache/claude-cowork/design/1.2.0/skills/accessibility-review/SKILL.md -Encoding UTF8 | Where-Object {"'$_ -match '"'"'^[-0-9]'"'} " in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 375ms:
+
+6 @font-face{font-family:"Playfair Display";src:url(../fontes/playfair-display-latin-normal.woff2) 
+format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+7 @font-face{font-family:"Playfair Display";src:url(../fontes/playfair-display-latin-italic.woff2) 
+format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+8 @font-face{font-family:"Jost";src:url(../fontes/jost-latin-normal.woff2) format("woff2");font-weight:300 
+700;font-style:normal;font-display:swap}
+9 @font-face{font-family:"Allura";src:url(../fontes/allura-latin-normal.woff2) 
+format("woff2");font-weight:400;font-style:normal;font-display:swap}
+14   --c950:#1D110A;--c900:#24160E;--c800:#2E1C12;--c700:#3B2417;--c600:#523522;--c500:#6B4E3B;--c400:#8A7160;--c300:#B
+9A594;--c200:#E3D6C6;--c100:#EFE5D8;
+16   --m100:#F4ECE3;--m50:#FAF5EE;--m0:#FFFCF8;
+18   --o300:#F0DCA6;--o200:#E2C27A;--o400:#C9A24A;--o500:#A9822F;
+19   --b700:#7A4019;--b600:#8A4B22;--b500:#B8682F;--b100:#F6E7D2;--b50:#FBF3E6;
+20   --ouro:linear-gradient(135deg,#E9CF8C 0%,#C9A24A 45%,#E2C27A 75%,#B98F3A 100%);
+22   --err:#A32A1C;--err-bg:#FCF0EC;--err-line:#E5B3A8;
+24   --bg:var(--m100);--card:var(--m0);--ink:var(--c800);--text:#553F31;--mute:#766151;--line:var(--c200);
+25   --sh-1:0 1px 2px rgba(46,28,18,.05);
+26   --sh-2:0 1px 2px rgba(46,28,18,.04),0 18px 40px -24px rgba(46,28,18,.28);
+27   --sh-3:0 2px 6px rgba(20,10,5,.25),0 24px 48px -16px rgba(20,10,5,.55);
+28   --ease:cubic-bezier(.2,.7,.2,1);
+29   --serif:"Playfair Display","Times New Roman",serif;
+30   --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+31   --script:"Allura","Playfair Display",cursive;
+32   --i-brilho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 
+0c.6 7 5 11.400 12 12-7 .600-11.400 5-12 12-.600-7-5-11.400-12-12 7-.600 11.400-5 12-12Z'/%3E%3C/svg%3E");
+33   --i-alerta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 
+1.700a8.300 8.300 0 1 0 0 16.600 8.300 8.300 0 0 0 0-16.600Zm-.900 4.100h1.800v5.400H9.100Zm.900 8.700a1.150 1.150 0 1 
+1 0-2.300 1.150 1.150 0 0 1 0 2.300Z'/%3E%3C/svg%3E");
+34   --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 
+1.700a8.300 8.300 0 1 0 0 16.600 8.300 8.300 0 0 0 0-16.600Zm-1.200 11.900L5.400 10.200l1.300-1.300 2.100 2.100 
+4.500-4.500 1.300 1.300Z'/%3E%3C/svg%3E");
+49 :focus-visible{outline:2px solid var(--c800);outline-offset:3px;border-radius:4px}
+67 .topo :focus-visible{outline-color:var(--o200)}
+70 body.abertura .ouvir-topo,body.abertura .prog-topo{display:none}
+71 body.abertura .topo{display:none}
+73 /* ---------- Abertura (convite) ---------- */
+75 body.abertura{background:var(--c800);background-image:radial-gradient(120% 70% at 50% -10%,#4A2E1D 
+0%,rgba(74,46,29,0) 60%),radial-gradient(90% 60% at 100% 100%,rgba(184,104,47,.22) 0%,rgba(184,104,47,0) 70%)}
+76 body.abertura .hero{display:block;flex:1;color:var(--m100)}
+77 body.abertura main{display:none}
+119 .hero :focus-visible{outline-color:#FBF4EA}
+123 body.narrando .escolha{display:none}
+126   body.abertura .hero{display:grid;align-items:center}
+135   body.narrando .hero .wrap{grid-template-columns:minmax(0,680px);justify-content:center}
+178 .panel h2:focus{outline:none}
+206 input:focus,textarea:focus{outline:none;border-color:var(--c800);box-shadow:0 0 0 1px var(--c800),0 0 0 5px 
+rgba(201,162,74,.3)}
+216 .op .cx{display:flex;align-items:center;gap:12px;height:100%;min-height:54px;padding:12px 16px 12px 
+14px;border-radius:8px;background:var(--m0);box-shadow:inset 0 0 0 1px 
+var(--c300);color:var(--ink);font-weight:400;line-height:1.3;transition:background .2s,box-shadow .2s,transform .12s 
+var(--ease)}
+217 .op .mk{flex:none;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px 
+var(--c400);background:var(--m0);display:grid;place-items:center;color:transparent;transition:background 
+.2s,box-shadow .2s,color .2s}
+218 .op input[type=radio]+.cx .mk{border-radius:50%}
+219 .op .mk svg{width:13px;height:13px}
+220 .op:hover .cx{box-shadow:inset 0 0 0 1px var(--c600);background:var(--m50)}
+221 .op input:active+.cx{transform:scale(.985)}
+222 .op input:checked+.cx{background:var(--b50);box-shadow:inset 0 0 0 1.500px var(--b600);font-weight:500}
+223 .op input:checked+.cx .mk{background:var(--c800);box-shadow:inset 0 0 0 1px var(--c800);color:var(--o200)}
+224 .op input:focus-visible+.cx{outline:2px solid var(--c800);outline-offset:3px}
+228 [aria-invalid=true] .op .cx{box-shadow:inset 0 0 0 1px var(--err)}
+293   body.abertura .hero .txt>*{animation:sobe .7s var(--ease) both}
+294   body.abertura .hero .txt>*:nth-child(2){animation-delay:.06s}.hero 
+.txt>*:nth-child(3){animation-delay:.12s}.hero .txt>*:nth-child(4){animation-delay:.18s}.hero 
+.txt>*:nth-child(n+5){animation-delay:.24s}
+309 body.abertura .rodape{border-top-color:rgba(226,194,122,.18)}
+310 body.abertura .rodape .wrap{color:#C4B19E;justify-content:center}
+311 body.abertura .rodape .ajuda{display:none}
+312 body.abertura .rodape .feito img{filter:brightness(0) invert(1);opacity:.75}
+318 .pl :focus-visible{outline-color:var(--o200)}
+12       {id:'nome', l:'Nome do espa�o', k:'text', req:true},
+13       {id:'resp', l:'Seu nome', k:'text', req:true},
+14       {id:'tel', l:'Seu WhatsApp para contato', k:'text', h:'Com DDD. Ex.: (11) 98765-4321.', req:true},
+15       {id:'email', l:'Seu e-mail (opcional)', k:'text', h:'Se preferir receber a proposta tamb�m por e-mail.'},
+17       {id:'serv', l:'Quais servi�os voc� oferece?', k:'multi', o:['Bronze natural (no sol, com fita)','Bronze a 
+jato','M�quina ou cabine com l�mpadas','Depila��o','Outros servi�os de est�tica','Venda de produtos'], h:'Pode marcar 
+mais de um.', req:true},
+59       {id:'lgpd', l:'Autorizo a ChargePlus a usar estas respostas somente para preparar a minha proposta.', 
+k:'one', o:['Concordo'], h:'Seus dados ficam s� com a ChargePlus, n�o s�o repassados a ningu�m e voc� pode pedir para 
+apag�-los quando quiser.'}
+ },
+ "q-lgpd": {
+  "src": "audio/q-lgpd.mp3",
+  "texto": "Autorizo a ChargePlus a usar estas respostas somente para preparar a minha proposta. Seus dados ficam s� com a ChargePlus, n�o s�o repassados a ningu�m e voc� pode pedir para apag�-los quando quiser. Para aceitar, toque em Concordo."
+ },
+ "revisao": {
+  "src": "audio/revisao.mp3",
+  "texto": "Revise suas respostas. Confira abaixo. Para corrigir algo, toque em Editar na etapa correspondente. Quando estiver tudo certo, envie."
+ },
+ "enviado": {
+  "src": "audio/enviado.mp3",
+  "texto": "Recebemos suas respostas. Obrigado! A equipe ChargePlus vai analisar o briefing e entrar em contato em breve."
+ }
+}
+
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+---
+---
+- SQL injection, XSS, CSRF
+- Authentication and authorization flaws
+- Secrets or credentials in code
+- Insecure deserialization
+- Path traversal
+- SSRF
+- N+1 queries
+- Unnecessary memory allocations
+- Algorithmic complexity (O(n�) in hot paths)
+- Missing database indexes
+- Unbounded queries or loops
+- Resource leaks
+- Edge cases (empty input, null, overflow)
+- Race conditions and concurrency issues
+- Error handling and propagation
+- Off-by-one errors
+- Type safety
+- Naming clarity
+- Single responsibility
+- Duplication
+- Test coverage
+- Documentation for non-obvious logic
+- [Positive observations]
+- Pull the PR diff automatically from the URL
+- Check CI status and test results
+- Link findings to related tickets
+- Verify the PR addresses the stated requirements
+- Check changes against team coding standards and style guides
+1. **Provide context** - "This is a hot path" or "This handles PII" helps me focus.
+2. **Specify concerns** - "Focus on security" narrows the review.
+3. **Include tests** - I'll check test coverage and quality too.
+---
+---
+- **1.1.1** Non-text content has alt text
+- **1.3.1** Info and structure conveyed semantically
+- **1.4.3** Contrast ratio >= 4.5:1 (normal text), >= 3:1 (large text)
+- **1.4.11** Non-text contrast >= 3:1 (UI components, graphics)
+- **2.1.1** All functionality available via keyboard
+- **2.4.3** Logical focus order
+- **2.4.7** Visible focus indicator
+- **2.5.5** Touch target >= 44x44 CSS pixels
+- **3.2.1** Predictable on focus (no unexpected changes)
+- **3.3.1** Error identification (describe the error)
+- **3.3.2** Labels or instructions for inputs
+- **4.1.2** Name, role, value for all UI components
+1. Insufficient color contrast
+2. Missing form labels
+3. No keyboard access to interactive elements
+4. Missing alt text on meaningful images
+5. Focus traps in modals
+6. Missing ARIA landmarks
+7. Auto-playing media without controls
+8. Time limits without extension options
+1. Automated scan (catches ~30% of issues)
+2. Keyboard-only navigation
+3. Screen reader testing (VoiceOver, NVDA)
+4. Color contrast verification
+5. Zoom to 200% - does layout break?
+1. **[Critical fix]** - Affects [who] and blocks [what]
+2. **[Major fix]** - Improves [what] for [who]
+3. **[Minor fix]** - Nice to have
+- Inspect color values, font sizes, and touch targets directly from Figma
+- Check component ARIA roles and keyboard behavior in the design spec
+- Create tickets for each accessibility finding with severity and WCAG criterion
+- Link findings to existing accessibility remediation epics
+1. **Start with contrast and keyboard** - These catch the most common and impactful issues.
+2. **Test with real assistive technology** - My audit is a great start, but manual testing with VoiceOver/NVDA catches things I can't.
+3. **Prioritize by impact** - Fix issues that block users first, polish later.
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Get-ChildItem -Force audio | Select-Object -First 8 Name,Length; Get-ChildItem -Recurse -Filter *.mp3 | Measure-Object; Read-Lines css/briefing.css | Select-String '"'"'^20[0-5] |c400|sem-voz'"'; Get-ChildItem fontes,img; Get-Content .vercelignore; (Get-Content audio/manifest.json -Raw | ConvertFrom-Json).PSObject.Properties.Value.src | Where-Object {"'!(Test-Path $_)} | Measure-Object' in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 406ms:
+
+Name                                Length
+----                                ------
+manifest.json                        10547
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+allura-latin-normal.woff2            26488
+jost-latin-normal.woff2              26576
+LICENSE-allura.txt                    4478
+LICENSE-jost.txt                      4384
+LICENSE-playfairdisplay.txt           4449
+playfair-display-latin-italic.woff2  38804
+playfair-display-latin-normal.woff2  38404
+favicon.svg                            244
+lumiere-logo.jpg                     27011
+README.md
+apps-script.gs
+                                          
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines css/briefing.css | Select-String '"'"'^20[0-5] |c400|sem-voz'"'; (Select-String '\"src\"' audio/manifest.json).Count; Read-Lines audio/manifest.json | Select-String 'etapa-|revisao.mp3'; Get-Content .gitignore" in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ exited 1 in 386ms:
+
+14   --c950:#1D110A;--c900:#24160E;--c800:#2E1C12;--c700:#3B2417;--c600:#523522;--c500:#6B4E3B;--c400:#8A7160;--c300:#B
+9A594;--c200:#E3D6C6;--c100:#EFE5D8;
+146 .etapas 
+.n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--m100);box-shadow:inset 0 
+0 0 1px var(--c400);color:var(--c500);font:500 14px/1 var(--sans);transition:background .2s,box-shadow .2s,color .2s}
+200 .ouvir.tocando .i-stop{display:block}
+201 body.sem-voz .ouvir,body.sem-voz .ouvir-topo{display:none}
+203 input[type=text],input[type=email],input[type=tel],textarea{display:block;width:100%;font:400 17px/1.4 
+var(--sans);color:var(--ink);background:var(--m0);border:1px solid var(--c400);border-radius:8px;padding:14px 
+16px;min-height:54px;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none}
+204 textarea{min-height:120px;resize:vertical;line-height:1.5}
+205 input:hover,textarea:hover{border-color:var(--c600)}
+217 .op .mk{flex:none;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px 
+var(--c400);background:var(--m0);display:grid;place-items:center;color:transparent;transition:background 
+.2s,box-shadow .2s,color .2s}
+236 .btn{min-height:54px;padding:0 28px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px 
+var(--c400);color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;d
+isplay:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;transition
+:background .2s,box-shadow .2s,color .2s,transform .12s var(--ease)}
+268 .empty{color:var(--c400);font-weight:400}
+47
+6  "etapa-0": {
+7   "src": "audio/etapa-0.mp3",
+38  "etapa-1": {
+39   "src": "audio/etapa-1.mp3",
+66  "etapa-2": {
+67   "src": "audio/etapa-2.mp3",
+94  "etapa-3": {
+95   "src": "audio/etapa-3.mp3",
+122  "etapa-4": {
+123   "src": "audio/etapa-4.mp3",
+150  "etapa-5": {
+151   "src": "audio/etapa-5.mp3",
+183   "src": "audio/revisao.mp3",
+Get-Content : N�o � poss�vel localizar o caminho 
+'C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus\.gitignore' porque ele n�o existe.
+No linha:2 caractere:333
++ ... est.json | Select-String 'etapa-|revisao.mp3'; Get-Content .gitignore
++                                                    ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Valmer...plus\.gitignore:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines css/briefing.css | Select-String '"'"'^26[0-9] |''^31[4-9] |scroll-padding|guia-on'"'; Read-Lines apps-script.gs | Select-String 'ok|lgpd'; Get-ChildItem audio -Force -Name; Read-Lines audio/manifest.json | Select-String '"'^8 '"'" in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 395ms:
+
+39 html{-webkit-text-size-adjust:100%;scroll-padding-top:88px;background:var(--bg)}
+260 .bloco-h h3{font:500 19px/1.25 var(--serif);display:flex;align-items:baseline;gap:12px}
+261 .bloco-h h3 .n{font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--b600)}
+262 .bloco .btn.t{min-height:44px;font-size:12px;gap:8px;padding:0 12px;margin-right:-12px;color:var(--b600)}
+263 .bloco dl{margin:0}
+264 .bloco .it{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--c100)}
+265 @media(min-width:720px){.bloco .it{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}}
+266 .bloco dt{color:var(--mute);font-size:15px;line-height:1.45}
+267 .bloco dd{margin:0;color:var(--ink);font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+268 .empty{color:var(--c400);font-weight:400}
+269 .miss{color:var(--err);font-weight:500;display:inline-flex;gap:6px;align-items:flex-start}
+313 body.guia-on .rodape{padding-bottom:172px}
+314 @media(min-width:720px){body.guia-on .rodape{padding-bottom:120px}}
+316 /* ---------- Player da narra��o ---------- */
+317 .pl{position:fixed;z-index:40;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin-inline:a
+uto;max-width:760px;background:var(--c800);color:#FBF4EA;border-radius:18px;padding:14px 12px 
+12px;box-shadow:var(--sh-3),inset 0 0 0 1px 
+rgba(226,194,122,.4);display:grid;grid-template-columns:1fr;gap:12px;grid-template-areas:"info" "bar" "ctl"}
+318 .pl :focus-visible{outline-color:var(--o200)}
+319 .pl-info{grid-area:info;display:flex;align-items:center;gap:12px;padding-left:8px}
+15  *  6. Teste: abra a URL /exec no navegador; deve aparecer {"ok":true,"status":"online"}.
+34   return json_({ ok: true, status: 'online' });
+42     if (!resp || typeof resp !== 'object') return json_({ ok: false, erro: 'sem respostas' });
+89           replyTo: emailOk_(resp.email) ? resp.email : undefined
+93     return json_({ ok: true });
+97     return json_({ ok: false, erro: String(err) });
+108 function emailOk_(v) {
+manifest.json
+8   "texto": "Etapa 1 de 7: Seu espa�o. Primeiro, o b�sico. Saber que tipo de bronze voc� faz j� muda muita coisa: o 
+que pode ser divulgado, os hor�rios oferecidos e o que a assistente pode responder sobre cuidados com a pele."
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+O manifesto lista 47 MP3, mas a pasta local contém só o JSON. Também encontrei uma divergência entre o aviso de privacidade e o que fica salvo após o envio. Vou conferir a validação no Apps Script e as capturas restantes.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'function Read-Lines($f){$i=0; Get-Content -Encoding UTF8 $f | ForEach-Object {$i++; if($_ -match "'"\\S\" -and "'$_ -notmatch "''^'"\\s*//\"){\""'$i $_"}}}; Read-Lines apps-script.gs | Select-String '"'"'^(4|5|6|7)'"\\d '; Read-Lines css/briefing.css | Select-String 'panel\\{|\\.bloco\\{|\\.req\\{|"'^4[01] '"'; Get-ChildItem ../../design/briefing-v2/capturas -Name" in C:\Users\Valmer\teste\utilsolar\sites\briefing-chargeplus
+ succeeded in 323ms:
+
+40     var dados = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+41     var resp = dados.respostas;
+42     if (!resp || typeof resp !== 'object') return json_({ ok: false, erro: 'sem respostas' });
+44     var cliente = String(dados.cliente || 'geral').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60) || 'geral';
+45     var rotulos = dados.rotulos || {};
+46     var ids = Object.keys(resp).filter(function (k) { return /^[A-Za-z0-9_-]{1,60}$/.test(k); }).slice(0, 200);
+48     lock.waitLock(20000);
+49     var ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+50     var sh = ss.getSheetByName(ABA) || ss.insertSheet(ABA);
+53     var cab = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String) : [];
+54     if (!cab.length || cab[0] !== FIXAS[0]) {
+55       cab = FIXAS.slice();
+56       sh.getRange(1, 1, 1, cab.length).setValues([cab]);
+57       sh.getRange(2, 1, 1, cab.length).setValues([['(pergunta)', '', '']]);
+58       sh.setFrozenRows(2);
+59       sh.getRange(1, 1, 1, cab.length).setFontWeight('bold');
+60     }
+61     var novos = ids.filter(function (id) { return cab.indexOf(id) < 0; });
+62     if (novos.length) {
+63       var ini = cab.length + 1;
+64       sh.getRange(1, ini, 1, novos.length).setValues([novos]).setFontWeight('bold');
+65       sh.getRange(2, ini, 1, novos.length).setValues([novos.map(function (id) { return limpa_(rotulos[id] || ''); 
+})]).setFontStyle('italic');
+66       cab = cab.concat(novos);
+67     }
+69     var agora = new Date();
+70     var linha = cab.map(function (col) {
+71       if (col === 'Data/hora') return agora;
+72       if (col === 'Cliente') return cliente;
+73       if (col === 'P�gina') return limpa_(dados.pagina || '');
+74       return Object.prototype.hasOwnProperty.call(resp, col) ? limpa_(resp[col]) : '';
+75     });
+76     sh.appendRow(linha);
+77     lock.releaseLock();
+79     if (EMAIL_AVISO) {
+40 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(-
+-text);font:400 17px/1.55 
+var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+41 h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:400;text-wrap:balance}
+174 .panel{background:var(--card);border-radius:16px;padding:28px 20px 24px;box-shadow:inset 0 0 0 1px 
+var(--c200),var(--sh-1)}
+175 @media(min-width:720px){.panel{padding:56px 56px 40px;box-shadow:inset 0 0 0 1px var(--c200),var(--sh-2)}}
+183 .req{color:var(--b500);font-weight:600;margin-left:3px}
+258 .bloco{margin-top:32px}
+celular-01-abertura.png
+celular-02-narracao-boas-vindas.png
+celular-03-player-ativo.png
+celular-04-player-pausado-resposta.png
+celular-05-etapa-1.png
+celular-06-erros-validacao.png
+celular-07-etapa-1-preenchida.png
+celular-08-etapa-3-muitas-opcoes.png
+celular-09-ouvir-esta-pergunta.png
+celular-11-lgpd-obrigatoria.png
+celular-12-revisao.png
+celular-13-sucesso.png
+celular-14-player-pronto.png
+desktop-01-abertura.png
+desktop-02-narracao-boas-vindas.png
+desktop-03-player-ativo.png
+desktop-04-player-pausado-resposta.png
+desktop-05-etapa-1.png
+desktop-06-erros-validacao.png
+desktop-07-etapa-1-preenchida.png
+desktop-08-etapa-3-muitas-opcoes.png
+desktop-09-ouvir-esta-pergunta.png
+desktop-11-lgpd-obrigatoria.png
+desktop-12-revisao.png
+desktop-13-sucesso.png
+desktop-14-player-pronto.png
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+## Revisão independente — Briefing Lumière
+
+**Parecer: corrigir os itens graves antes da publicação.** Encontrei 4 problemas graves, 7 médios e 3 menores.
+
+### [GRAVE]
+
+1. **`audio/manifest.json:3–187`** — O manifesto referencia 47 arquivos MP3, mas a pasta `audio/` contém apenas `manifest.json`. A narração gravada está indisponível nesta cópia. **Correção:** incluir os 47 MP3 e verificar sua publicação.
+
+2. **`app.js:334–341`** — O `fetch` com `no-cors` exibe “Recebemos suas respostas” mesmo quando o Apps Script retorna erro de gravação. **Correção:** utilizar um endpoint com resposta verificável e confirmar `ok: true` antes de mostrar sucesso.
+
+3. **`app.js:120–124, 341` e `index.html:61`** — Todas as respostas permanecem no `localStorage` depois do envio, contrariando a promessa de privacidade apresentada à cliente. **Correção:** remover o rascunho após confirmação do recebimento e definir uma opção explícita de limpeza para o fluxo pelo WhatsApp.
+
+4. **`apps-script.gs:40–46, 76`** — O servidor aceita e grava respostas sem verificar `lgpd === 'Concordo'` nem os campos obrigatórios. **Correção:** repetir a validação no servidor antes de gravar qualquer dado.
+
+### [MÉDIO]
+
+5. **`leitura.js:196–200, 214–217`** — A voz de reserva exige duas falhas e nenhum MP3 reproduzido anteriormente. Uma pergunta isolada pode terminar em silêncio, e uma falha posterior a qualquer reprodução bem-sucedida nunca ativa a reserva. **Correção:** acionar a síntese para cada trecho indisponível.
+
+6. **`leitura.js:334–340`** — Trocar de etapa inicia a narração automaticamente, mesmo quando o player estava pausado ou aguardando resposta. **Correção:** preservar o estado de pausa ao reconstruir a fila.
+
+7. **`app.js:325–345, 363–386`** — Durante o POST, apenas o botão de envio é desabilitado. A cliente pode voltar, editar respostas e receber confirmação referente aos dados anteriores. **Correção:** bloquear navegação e edição durante o envio ou controlar a versão enviada.
+
+8. **`app.js:120–125`** — Uma falha ao gravar no `localStorage` é ignorada, mas a interface informa “Salvo neste aparelho”. **Correção:** exibir confirmação somente após gravação bem-sucedida e informar indisponibilidade do armazenamento.
+
+9. **`perguntas.js:59` e `app.js:194–205`** — O consentimento LGPD utiliza um único botão de rádio. Depois de marcado, não pode ser desmarcado pela interface. **Correção:** usar checkbox obrigatório, permitindo retirar o consentimento antes do envio.
+
+10. **`app.js:139`** — A validação telefônica aceita qualquer sequência de 10 a 13 dígitos, inclusive `00000000000` e números com prefixos inválidos. **Correção:** validar DDD, comprimento nacional e DDI opcional.
+
+11. **`css/briefing.css:39, 313–317`** — O player fixo cobre campos e rótulos, visível em `celular-14-player-pronto.png` e `desktop-03-player-ativo.png`. O espaçamento inferior está aplicado apenas ao rodapé. **Correção:** reservar espaço de rolagem equivalente à altura do player e garantir a visibilidade do campo focado.
+
+### [MENOR]
+
+12. **`css/briefing.css:14, 174, 268`** — “Sem resposta” utiliza `#8A7160` sobre `#FFFCF8`, com contraste de **4,45:1**, abaixo dos 4,5:1 exigidos para texto normal AA. **Correção:** escurecer a cor, por exemplo usando `--mute`.
+
+13. **`leitura.js:149`** — Ao terminar a narração da revisão ou do sucesso, o player também mostra “Responda e toque em Continuar”, embora esse botão não exista nessas telas. **Correção:** adaptar a mensagem ao tipo de tela.
+
+14. **`app.js:191` e `leitura.js:287, 304`** — Todos os botões de áudio possuem o mesmo nome acessível, “Ouvir esta pergunta”, dificultando sua identificação por leitores de tela. **Correção:** incluir o texto da pergunta no nome acessível.
+
+### Verificações adicionais
+
+- **CSP:** nenhuma violação identificada nos recursos examinados. Scripts e fontes locais, sem handlers JavaScript inline.
+- **Configuração:** `config.js:12` mantém `ENDPOINT` vazio. O fluxo atual oferece WhatsApp e cópia, conforme previsto no README.
+- **Identidade visual:** as capturas examinadas apresentam boa consistência entre chocolate, dourado e marfim.
+
+Revisão estática do código e das capturas, sem envio real à planilha. Nenhum arquivo foi alterado.
+hook: Stop
+hook: Stop Completed
+tokens used
+72.953
+## Revisão independente — Briefing Lumière
+
+**Parecer: corrigir os itens graves antes da publicação.** Encontrei 4 problemas graves, 7 médios e 3 menores.
+
+### [GRAVE]
+
+1. **`audio/manifest.json:3–187`** — O manifesto referencia 47 arquivos MP3, mas a pasta `audio/` contém apenas `manifest.json`. A narração gravada está indisponível nesta cópia. **Correção:** incluir os 47 MP3 e verificar sua publicação.
+
+2. **`app.js:334–341`** — O `fetch` com `no-cors` exibe “Recebemos suas respostas” mesmo quando o Apps Script retorna erro de gravação. **Correção:** utilizar um endpoint com resposta verificável e confirmar `ok: true` antes de mostrar sucesso.
+
+3. **`app.js:120–124, 341` e `index.html:61`** — Todas as respostas permanecem no `localStorage` depois do envio, contrariando a promessa de privacidade apresentada à cliente. **Correção:** remover o rascunho após confirmação do recebimento e definir uma opção explícita de limpeza para o fluxo pelo WhatsApp.
+
+4. **`apps-script.gs:40–46, 76`** — O servidor aceita e grava respostas sem verificar `lgpd === 'Concordo'` nem os campos obrigatórios. **Correção:** repetir a validação no servidor antes de gravar qualquer dado.
+
+### [MÉDIO]
+
+5. **`leitura.js:196–200, 214–217`** — A voz de reserva exige duas falhas e nenhum MP3 reproduzido anteriormente. Uma pergunta isolada pode terminar em silêncio, e uma falha posterior a qualquer reprodução bem-sucedida nunca ativa a reserva. **Correção:** acionar a síntese para cada trecho indisponível.
+
+6. **`leitura.js:334–340`** — Trocar de etapa inicia a narração automaticamente, mesmo quando o player estava pausado ou aguardando resposta. **Correção:** preservar o estado de pausa ao reconstruir a fila.
+
+7. **`app.js:325–345, 363–386`** — Durante o POST, apenas o botão de envio é desabilitado. A cliente pode voltar, editar respostas e receber confirmação referente aos dados anteriores. **Correção:** bloquear navegação e edição durante o envio ou controlar a versão enviada.
+
+8. **`app.js:120–125`** — Uma falha ao gravar no `localStorage` é ignorada, mas a interface informa “Salvo neste aparelho”. **Correção:** exibir confirmação somente após gravação bem-sucedida e informar indisponibilidade do armazenamento.
+
+9. **`perguntas.js:59` e `app.js:194–205`** — O consentimento LGPD utiliza um único botão de rádio. Depois de marcado, não pode ser desmarcado pela interface. **Correção:** usar checkbox obrigatório, permitindo retirar o consentimento antes do envio.
+
+10. **`app.js:139`** — A validação telefônica aceita qualquer sequência de 10 a 13 dígitos, inclusive `00000000000` e números com prefixos inválidos. **Correção:** validar DDD, comprimento nacional e DDI opcional.
+
+11. **`css/briefing.css:39, 313–317`** — O player fixo cobre campos e rótulos, visível em `celular-14-player-pronto.png` e `desktop-03-player-ativo.png`. O espaçamento inferior está aplicado apenas ao rodapé. **Correção:** reservar espaço de rolagem equivalente à altura do player e garantir a visibilidade do campo focado.
+
+### [MENOR]
+
+12. **`css/briefing.css:14, 174, 268`** — “Sem resposta” utiliza `#8A7160` sobre `#FFFCF8`, com contraste de **4,45:1**, abaixo dos 4,5:1 exigidos para texto normal AA. **Correção:** escurecer a cor, por exemplo usando `--mute`.
+
+13. **`leitura.js:149`** — Ao terminar a narração da revisão ou do sucesso, o player também mostra “Responda e toque em Continuar”, embora esse botão não exista nessas telas. **Correção:** adaptar a mensagem ao tipo de tela.
+
+14. **`app.js:191` e `leitura.js:287, 304`** — Todos os botões de áudio possuem o mesmo nome acessível, “Ouvir esta pergunta”, dificultando sua identificação por leitores de tela. **Correção:** incluir o texto da pergunta no nome acessível.
+
+### Verificações adicionais
+
+- **CSP:** nenhuma violação identificada nos recursos examinados. Scripts e fontes locais, sem handlers JavaScript inline.
+- **Configuração:** `config.js:12` mantém `ENDPOINT` vazio. O fluxo atual oferece WhatsApp e cópia, conforme previsto no README.
+- **Identidade visual:** as capturas examinadas apresentam boa consistência entre chocolate, dourado e marfim.
+
+Revisão estática do código e das capturas, sem envio real à planilha. Nenhum arquivo foi alterado.

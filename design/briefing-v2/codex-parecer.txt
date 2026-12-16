@@ -1,0 +1,45 @@
+## Revisão independente — Briefing Lumière
+
+**Parecer: corrigir os itens graves antes da publicação.** Encontrei 4 problemas graves, 7 médios e 3 menores.
+
+### [GRAVE]
+
+1. **`audio/manifest.json:3–187`** — O manifesto referencia 47 arquivos MP3, mas a pasta `audio/` contém apenas `manifest.json`. A narração gravada está indisponível nesta cópia. **Correção:** incluir os 47 MP3 e verificar sua publicação.
+
+2. **`app.js:334–341`** — O `fetch` com `no-cors` exibe “Recebemos suas respostas” mesmo quando o Apps Script retorna erro de gravação. **Correção:** utilizar um endpoint com resposta verificável e confirmar `ok: true` antes de mostrar sucesso.
+
+3. **`app.js:120–124, 341` e `index.html:61`** — Todas as respostas permanecem no `localStorage` depois do envio, contrariando a promessa de privacidade apresentada à cliente. **Correção:** remover o rascunho após confirmação do recebimento e definir uma opção explícita de limpeza para o fluxo pelo WhatsApp.
+
+4. **`apps-script.gs:40–46, 76`** — O servidor aceita e grava respostas sem verificar `lgpd === 'Concordo'` nem os campos obrigatórios. **Correção:** repetir a validação no servidor antes de gravar qualquer dado.
+
+### [MÉDIO]
+
+5. **`leitura.js:196–200, 214–217`** — A voz de reserva exige duas falhas e nenhum MP3 reproduzido anteriormente. Uma pergunta isolada pode terminar em silêncio, e uma falha posterior a qualquer reprodução bem-sucedida nunca ativa a reserva. **Correção:** acionar a síntese para cada trecho indisponível.
+
+6. **`leitura.js:334–340`** — Trocar de etapa inicia a narração automaticamente, mesmo quando o player estava pausado ou aguardando resposta. **Correção:** preservar o estado de pausa ao reconstruir a fila.
+
+7. **`app.js:325–345, 363–386`** — Durante o POST, apenas o botão de envio é desabilitado. A cliente pode voltar, editar respostas e receber confirmação referente aos dados anteriores. **Correção:** bloquear navegação e edição durante o envio ou controlar a versão enviada.
+
+8. **`app.js:120–125`** — Uma falha ao gravar no `localStorage` é ignorada, mas a interface informa “Salvo neste aparelho”. **Correção:** exibir confirmação somente após gravação bem-sucedida e informar indisponibilidade do armazenamento.
+
+9. **`perguntas.js:59` e `app.js:194–205`** — O consentimento LGPD utiliza um único botão de rádio. Depois de marcado, não pode ser desmarcado pela interface. **Correção:** usar checkbox obrigatório, permitindo retirar o consentimento antes do envio.
+
+10. **`app.js:139`** — A validação telefônica aceita qualquer sequência de 10 a 13 dígitos, inclusive `00000000000` e números com prefixos inválidos. **Correção:** validar DDD, comprimento nacional e DDI opcional.
+
+11. **`css/briefing.css:39, 313–317`** — O player fixo cobre campos e rótulos, visível em `celular-14-player-pronto.png` e `desktop-03-player-ativo.png`. O espaçamento inferior está aplicado apenas ao rodapé. **Correção:** reservar espaço de rolagem equivalente à altura do player e garantir a visibilidade do campo focado.
+
+### [MENOR]
+
+12. **`css/briefing.css:14, 174, 268`** — “Sem resposta” utiliza `#8A7160` sobre `#FFFCF8`, com contraste de **4,45:1**, abaixo dos 4,5:1 exigidos para texto normal AA. **Correção:** escurecer a cor, por exemplo usando `--mute`.
+
+13. **`leitura.js:149`** — Ao terminar a narração da revisão ou do sucesso, o player também mostra “Responda e toque em Continuar”, embora esse botão não exista nessas telas. **Correção:** adaptar a mensagem ao tipo de tela.
+
+14. **`app.js:191` e `leitura.js:287, 304`** — Todos os botões de áudio possuem o mesmo nome acessível, “Ouvir esta pergunta”, dificultando sua identificação por leitores de tela. **Correção:** incluir o texto da pergunta no nome acessível.
+
+### Verificações adicionais
+
+- **CSP:** nenhuma violação identificada nos recursos examinados. Scripts e fontes locais, sem handlers JavaScript inline.
+- **Configuração:** `config.js:12` mantém `ENDPOINT` vazio. O fluxo atual oferece WhatsApp e cópia, conforme previsto no README.
+- **Identidade visual:** as capturas examinadas apresentam boa consistência entre chocolate, dourado e marfim.
+
+Revisão estática do código e das capturas, sem envio real à planilha. Nenhum arquivo foi alterado.
