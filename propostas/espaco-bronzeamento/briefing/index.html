@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing do espaço de bronzeamento</title>
+<meta name="claude:search" content="Formulário guiado em etapas para a dona de um espaço de bronzeamento contar como o negócio funciona: serviços, preços, agenda, base de clientes, WhatsApp e objetivos. Cada etapa explica por que a pergunta importa, as respostas ficam salvas no aparelho e no fim podem ser revisadas e enviadas pelo WhatsApp. Visual quente de sol e bronze, parecido com um questionário de onboarding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf4,#1a0f08);--ink:light-dark(#2a1609,#f8eadb);--mute:light-dark(#7a5a44,#c7a88f);
+--sun:light-dark(#f4a63a,#c9761c);--deep:light-dark(#8a3d12,#f2b36a);--acc:#e2452b;--card:light-dark(#ffffff,#26160c);
+--line:light-dark(#efdcc8,#4a2e1b);--soft:light-dark(#fdeedd,#33200f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Unbounded,Figtree,sans-serif;font-weight:600;line-height:1.08;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:linear-gradient(170deg,var(--sun),light-dark(#f7c77a,#7a3a12));color:#2a1609;padding-block:28px 64px;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(30px,4.6vw,48px)}
+header p{max-width:52ch;margin:14px 0 0;font-size:17px}
+header ul{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:18px 0 0;list-style:none;font-weight:600}
+header svg{width:100%;height:auto;max-height:260px}
+@media(max-width:720px){header .in{grid-template-columns:1fr}header svg{display:none}}
+main{max-width:1240px;margin:-40px auto 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;position:relative}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+nav{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;align-self:start;position:sticky;top:16px}
+@media(max-width:860px){nav{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}nav .bar{display:none}}
+nav button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:6px 10px;border-radius:10px;cursor:pointer;flex:none}
+@media(max-width:860px){nav button{width:auto;white-space:nowrap}}
+nav button[aria-current=step]{background:var(--soft);font-weight:600}
+nav i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+nav .ok i{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.bar{height:8px;background:var(--soft);border-radius:8px;margin:12px 4px 4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{font-size:14px;color:var(--mute);margin:6px 4px 0}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,40px)}
+.panel h2{font-size:clamp(24px,3vw,32px)}
+.why{background:var(--soft);border-radius:12px;padding:12px 16px;margin:16px 0 8px;color:var(--ink);font-size:15px}
+.why b{color:var(--deep)}
+.f{margin-top:22px}
+label.q,.q{display:block;font-weight:600;margin-bottom:4px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 8px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.ch input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative}
+.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.ch input:checked+span{background:var(--deep);border-color:var(--deep);color:var(--bg);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--deep);background:none;color:var(--deep);font:600 16px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.saved{font-size:14px;color:var(--mute)}
+.sum h3{font-size:17px;margin:22px 0 6px;color:var(--deep)}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 18px}
+@media(max-width:600px){.sum dl{grid-template-columns:1fr}.sum dd{margin-bottom:8px}}
+.sum dt{color:var(--mute);font-size:15px}.sum dd{margin:0;white-space:pre-wrap}
+.empty{color:var(--mute);font-style:italic}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+#msg{margin-top:12px;font-weight:600;color:var(--deep);min-height:1.5em}
+textarea#out{display:none;margin-top:12px;min-height:180px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div>
+   <h1>Vamos entender o seu espaço de bronzeamento</h1>
+   <p>Este questionário nos ajuda a montar uma proposta sob medida para o seu negócio, sem achismo. Responda no seu ritmo: o que você não souber agora pode ficar em branco ou com uma estimativa.</p>
+   <ul><li>7 etapas curtas</li><li>Cerca de 15 minutos</li><li>Salva sozinho neste aparelho</li></ul>
+  </div>
+  <svg viewBox="0 0 400 240" aria-hidden="true">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#f08a3c"/></linearGradient>
+   <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2452b"/><stop offset="1" stop-color="#8a3d12"/></linearGradient></defs>
+   <circle cx="200" cy="150" r="96" fill="url(#g1)"/>
+   <g stroke="#fff3d6" stroke-width="6" stroke-linecap="round" opacity=".8">
+    <path d="M200 26v-18M112 62l-12-13M288 62l12-13M76 140H56M324 140h20"/></g>
+   <path d="M0 170c60-18 120-18 200 0s140 18 200 0v70H0z" fill="url(#g2)"/>
+   <path d="M0 200c70-14 130-14 200 0s130 14 200 0v40H0z" fill="#5a240a" opacity=".85"/>
+   <path d="M150 192c14-6 32-6 46 0" stroke="#fff3d6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+  </svg>
+ </div>
+</header>
+
+<main class="band">
+ <nav id="nav" aria-label="Etapas"></nav>
+ <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const AGENCY_WA = ''; // número da agência com DDI e DDD, só dígitos (ex.: 5511999999999). Vazio = a cliente escolhe o contato.
+const KEY = 'briefing-bronze-v1';
+const S = [
+ {t:'Seu espaço', why:'Saber <b>que tipo de bronze</b> você faz muda tudo: as regras de divulgação, os horários que a assistente pode oferecer e o que ela pode responder sobre cuidados com a pele.', f:[
+  {id:'nome',l:'Nome do espaço',k:'text'},
+  {id:'resp',l:'Seu nome',k:'text'},
+  {id:'cidade',l:'Cidade e bairro',k:'text'},
+  {id:'serv',l:'Quais serviços você oferece?',k:'multi',o:['Bronze natural (sol, com fita)','Bronze a jato','Máquina ou câmara com lâmpadas','Outros serviços de estética']},
+  {id:'serv_o',l:'Outros serviços ou detalhes',k:'area',h:'Ex.: depilação, limpeza de pele, venda de produtos.'},
+  {id:'insta',l:'Instagram do espaço',k:'text',h:'Ex.: @meuespaco. Se tiver, diga quantos seguidores tem, mais ou menos.'}
+ ]},
+ {t:'Preços e agenda', why:'Com o <b>preço da sessão</b> e a <b>capacidade</b> conseguimos calcular quantos agendamentos a mais pagam o investimento, antes de você decidir qualquer coisa.', f:[
+  {id:'preco',l:'Preço da sessão avulsa (R$)',k:'text',h:'Se varia, coloque a faixa. Ex.: 70 a 90.'},
+  {id:'pacote',l:'Você vende pacotes hoje?',k:'one',o:['Sim','Não','Já vendi, parei']},
+  {id:'pacote_d',l:'Como são os pacotes?',k:'area',h:'Quantas sessões, preço e validade. Ex.: 4 sessões por R$ 260, válido 60 dias.'},
+  {id:'dias',l:'Dias e horários de atendimento',k:'area',h:'Ex.: terça a sábado, 8h às 11h e 14h às 17h.'},
+  {id:'cap',l:'Quantas clientes cabem no mesmo horário?',k:'text'},
+  {id:'chuva',l:'Se o bronze é natural: o que acontece quando chove?',k:'area',h:'Remarca, devolve, tem estrutura coberta?'}
+ ]},
+ {t:'Movimento', why:'Aqui medimos o <b>ponto de partida</b>. Sem ele não dá para provar, depois de 30 dias, se o projeto trouxe resultado. Estimativas servem.', f:[
+  {id:'atend',l:'Quantos atendimentos por mês, em média?',k:'text'},
+  {id:'vagos',l:'Em quais dias ou horários sobram vagas?',k:'area'},
+  {id:'faltas',l:'De cada 10 agendadas, quantas faltam sem avisar?',k:'one',o:['Nenhuma','1','2','3 ou mais','Não sei']},
+  {id:'sinal',l:'Você cobra sinal para reservar?',k:'one',o:['Sim, sempre','Às vezes','Não']},
+  {id:'fracos',l:'Quais meses são mais fracos e quanto cai?',k:'area',h:'Ex.: junho e julho, cai uns 50%.'}
+ ]},
+ {t:'Sua base de clientes', why:'Você tem uma base grande. A pergunta é <b>quantas pessoas ainda estão “vivas”</b> e se podemos falar com elas sem risco de bloqueio no WhatsApp ou problema com a LGPD.', f:[
+  {id:'onde',l:'Onde estão os contatos das clientes?',k:'multi',o:['Planilha','Sistema de agenda','Agenda do celular','Só nas conversas do WhatsApp','Caderno ou fichas']},
+  {id:'ultima',l:'Você consegue saber a data da última sessão de cada cliente?',k:'one',o:['Sim, de todas','De parte delas','Não']},
+  {id:'ano',l:'Quantas clientes diferentes vieram nos últimos 12 meses?',k:'text',h:'Uma estimativa já ajuda.'},
+  {id:'coleta',l:'Como os contatos foram coletados?',k:'area',h:'Ex.: na ficha de atendimento, pelo Instagram, por indicação.'},
+  {id:'autoriz',l:'As clientes autorizaram receber mensagens suas?',k:'one',o:['Sim, tenho registro','Sim, mas sem registro','Não sei']},
+  {id:'disparo',l:'Você já mandou mensagem em massa por esse número?',k:'one',o:['Nunca','Sim, sem problemas','Sim, e o número foi bloqueado ou restrito']}
+ ]},
+ {t:'Atendimento e ferramentas', why:'Isso define se aproveitamos o que você já usa ou se precisamos configurar algo novo, e <b>quanto tempo</b> leva para começar.', f:[
+  {id:'sist',l:'Usa algum sistema de agenda? Qual?',k:'text',h:'Ex.: Trinks, Sysbronze, Google Agenda, caderno.'},
+  {id:'sist_ok',l:'Está satisfeita com ele?',k:'one',o:['Sim','Mais ou menos','Não','Não uso sistema']},
+  {id:'wa',l:'Que tipo de WhatsApp o espaço usa?',k:'one',o:['WhatsApp comum','WhatsApp Business (app)','WhatsApp por API/plataforma','Não sei']},
+  {id:'cnpj',l:'O espaço tem CNPJ?',k:'one',o:['Sim','Não, sou MEI em andamento','Não']},
+  {id:'meta',l:'Tem conta de negócios na Meta (Facebook) verificada?',k:'one',o:['Sim','Não','Não sei']},
+  {id:'quem',l:'Quem responde o WhatsApp hoje e em que horário?',k:'area'}
+ ]},
+ {t:'Objetivos', why:'Queremos combinar com você, <b>em número</b>, o que seria um bom resultado. É isso que vai guiar a proposta e o piloto.', f:[
+  {id:'dor',l:'O que mais incomoda hoje?',k:'multi',o:['Clientes que somem','Buracos na agenda','Faltas sem aviso','Tempo gasto respondendo WhatsApp','Poucas clientes novas','Vender pacotes']},
+  {id:'meta30',l:'Em 30 dias, o que seria um bom resultado?',k:'area',h:'Ex.: 30 clientes antigas de volta, agenda cheia às terças.'},
+  {id:'orc',l:'Quanto faz sentido investir por mês?',k:'one',o:['Até R$ 500','R$ 500 a R$ 1.000','R$ 1.000 a R$ 2.000','Acima de R$ 2.000','Prefiro conversar']},
+  {id:'decide',l:'Quem participa da decisão?',k:'text'},
+  {id:'outras',l:'Já recebeu outras propostas parecidas? De quanto?',k:'area'},
+  {id:'obs',l:'Algo mais que devemos saber?',k:'area'}
+ ]},
+ {t:'Revisar e enviar', review:true}
+];
+let st = {i:0, a:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.a) st = s; }catch(e){}
+const nav = document.getElementById('nav'), panel = document.getElementById('panel');
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = id => { const v = st.a[id]; return Array.isArray(v) ? v.join(', ') : (v || '').trim(); };
+const done = s => s.f && s.f.some(f => val(f.id));
+const filled = () => S.filter(s => s.f).reduce((n,s) => n + s.f.filter(f => val(f.id)).length, 0);
+const total = S.filter(s => s.f).reduce((n,s) => n + s.f.length, 0);
+let tm;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} clearTimeout(tm); const el = document.getElementById('sv'); if(el){ el.textContent = 'Salvo neste aparelho'; } drawNav(); };
+
+function drawNav(){
+ nav.innerHTML = S.map((s,i) => `<button type="button" data-i="${i}" class="${done(s)?'ok':''}" ${i===st.i?'aria-current="step"':''}><i>${done(s)?'✓':i+1}</i>${s.t}</button>`).join('')
+  + `<div class="bar"><b style="width:${Math.round(filled()/total*100)}%"></b></div><p class="meta">${filled()} de ${total} respostas</p>`;
+}
+function field(f){
+ const v = st.a[f.id];
+ const h = f.h ? `<p class="hint">${f.h}</p>` : '';
+ if(f.k==='multi' || f.k==='one'){
+  const type = f.k==='multi' ? 'checkbox' : 'radio';
+  const sel = Array.isArray(v) ? v : (v ? [v] : []);
+  return `<fieldset class="f" style="border:0;padding:0;margin-inline:0"><legend class="q">${f.l}</legend>${h}<div class="chips">${f.o.map((o,j) =>
+   `<label class="ch"><input type="${type}" name="${f.id}" id="${f.id}-${j}" value="${esc(o)}" ${sel.includes(o)?'checked':''}><span>${o}</span></label>`).join('')}</div></fieldset>`;
+ }
+ const tag = f.k==='area' ? `<textarea id="${f.id}">${esc(v||'')}</textarea>` : `<input type="text" id="${f.id}" value="${esc(v||'')}" autocomplete="off">`;
+ return `<div class="f"><label class="q" for="${f.id}">${f.l}</label>${h}${tag}</div>`;
+}
+function text(){
+ const lines = ['*Briefing – ' + (val('nome') || 'espaço de bronzeamento') + '*', ''];
+ S.filter(s => s.f).forEach(s => { lines.push('*' + s.t + '*'); s.f.forEach(f => lines.push('• ' + f.l + ' ' + (val(f.id) || '—'))); lines.push(''); });
+ return lines.join('\n');
+}
+function draw(){
+ const s = S[st.i];
+ if(s.review){
+  const miss = filled() < total;
+  panel.innerHTML = `<h2>Revise suas respostas</h2>
+   <div class="why">Confira abaixo. Para corrigir algo, toque na etapa ao lado. Quando estiver tudo certo, envie pelo WhatsApp: a mensagem já vai montada, é só escolher a conversa e mandar.</div>
+   <div class="sum">${S.filter(x => x.f).map(x => `<h3>${x.t}</h3><dl>${x.f.map(f => `<dt>${f.l}</dt><dd>${val(f.id) ? esc(val(f.id)) : '<span class="empty">Sem resposta</span>'}</dd>`).join('')}</dl>`).join('')}</div>
+   ${miss ? `<p class="note">Faltam ${total - filled()} respostas. Pode enviar assim mesmo: completamos juntos na reunião.</p>` : ''}
+   <div class="row"><button class="btn" type="button" id="back">Voltar</button>
+    <span style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" id="copy">Copiar respostas</button>
+    <a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></span></div>
+   <p id="msg" role="status"></p><textarea id="out" readonly aria-label="Respostas para copiar"></textarea>`;
+  document.getElementById('wa').href = 'https://wa.me/' + AGENCY_WA + '?text=' + encodeURIComponent(text());
+ } else {
+  panel.innerHTML = `<p class="meta" style="margin:0 0 6px">Etapa ${st.i+1} de ${S.length}</p><h2>${s.t}</h2><div class="why">${s.why}</div>
+   ${s.f.map(field).join('')}
+   <div class="row">${st.i ? '<button class="btn" type="button" id="back">Voltar</button>' : '<span class="saved" id="sv">As respostas ficam salvas neste aparelho</span>'}
+    <button class="btn p" type="button" id="next">${st.i === S.length-2 ? 'Revisar respostas' : 'Continuar'}</button></div>`;
+ }
+ drawNav();
+}
+function go(i){ st.i = Math.max(0, Math.min(S.length-1, i)); save(); draw(); panel.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+
+panel.addEventListener('input', e => {
+ const t = e.target;
+ if(t.type === 'checkbox'){ st.a[t.name] = [...panel.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x => x.value); }
+ else if(t.type === 'radio'){ st.a[t.name] = t.value; }
+ else if(t.id){ st.a[t.id] = t.value; }
+ clearTimeout(tm); tm = setTimeout(save, 400);
+});
+panel.addEventListener('click', async e => {
+ const id = e.target.closest('button,a')?.id;
+ if(id === 'next') go(st.i + 1);
+ if(id === 'back') go(st.i - 1);
+ if(id === 'wa') saveDb();
+ if(id === 'copy'){
+  const m = document.getElementById('msg');
+  try{ await navigator.clipboard.writeText(text()); m.textContent = 'Respostas copiadas. Cole na conversa com a nossa equipe.'; }
+  catch(err){ const o = document.getElementById('out'); o.style.display = 'block'; o.value = text(); o.select(); m.textContent = 'Selecione o texto abaixo e copie manualmente.'; }
+  saveDb();
+ }
+});
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if(b) go(+b.dataset.i); });
+
+let db = null;
+window.claude?.use?.('db').then(x => { db = x; }).catch(() => {});
+async function saveDb(){
+ if(!db) return;
+ try{ await db.doc('respostas/' + Date.now()).set({enviadoEm: new Date().toLocaleString('pt-BR'), respostas: st.a}); }catch(e){}
+}
+draw();
+}
+</script>
+</body>
+</html>
