@@ -1,0 +1,4 @@
+Inter (InterVariable.woff2)
+Copyright (c) The Inter Project Authors (https://github.com/rsms/inter)
+Licenciada sob a SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Baixada de https://rsms.me/inter/font-files/InterVariable.woff2 em 27/11/2026.

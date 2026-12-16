@@ -2,88 +2,261 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#2E1C12">
-<title>Briefing · ChargePlus</title>
-<meta name="description" content="Questionário de briefing da ChargePlus.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fontes/playfair-display-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/jost-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/briefing.css">
+<meta name="theme-color" content="#0A2540">
+<title>Briefing · Charge Plus TI e Marketing Digital</title>
+<meta name="description" content="Conversa de briefing com a assistente da Charge Plus TI e Marketing Digital.">
+<link rel="icon" href="/marca/simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/chat.css">
 </head>
-<body>
+<body class="carregando">
 
-<header class="topo">
- <div class="wrap">
-  <!-- MARCA DA CLIENTE: montada pelo app.js a partir de ?c= (ver MARCAS no app.js) -->
-  <span class="marca" id="marca"><span class="m1" id="marca-1">Briefing</span><span class="m2" id="marca-2"></span></span>
-  <span id="who" hidden></span>
-  <span class="esp"></span>
-  <button type="button" class="ouvir-topo" id="guia-toggle" aria-pressed="false" hidden>
-   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="5" height="7.5" rx="2"/><rect x="16.5" y="13" width="5" height="7.5" rx="2"/></svg>
-   <span id="guia-toggle-t">Ouvir</span>
-  </button>
- </div>
- <div class="prog-topo" aria-hidden="true"><b id="prog"></b></div>
-</header>
+<!-- Caminhos começam com "/" porque esta mesma página é entregue em /c/<slug>. -->
+<div class="espera" id="espera" role="status"><span class="giro" aria-hidden="true"></span><span class="sr">Carregando…</span></div>
+<noscript><p class="sem-js">Esta página precisa de JavaScript ativado no navegador.</p></noscript>
 
-<!-- Abertura: aparece na primeira visita (leitura.js) e durante a narração das boas-vindas -->
-<section class="hero" id="hero" aria-labelledby="intro-t">
- <div class="wrap">
-  <div class="txt" id="hero-txt">
-   <div class="selo-marca" id="selo-marca"><img id="selo-img" src="" alt="" width="104" height="104"></div>
-   <div class="marca-g" aria-hidden="true"><span class="m1" id="marca-g1"></span><span class="m2" id="marca-g2"></span></div>
-   <p class="eyebrow">Briefing</p>
-   <h1 id="intro-t">Briefing</h1>
-   <p class="lede" id="intro-p"></p>
-   <div class="fio" aria-hidden="true"></div>
-   <ul class="fatos" id="intro-l"></ul>
-  </div>
+<!-- ================= Abertura ================= -->
+<main class="tela abertura" id="abertura" hidden>
+ <div class="ab-wrap">
+  <header class="ab-topo">
+   <span class="marca" role="img" aria-label="Charge Plus TI e Marketing Digital"><img src="/marca/simbolo-escuro.svg" alt="" width="34" height="34"><span class="mk" aria-hidden="true"><b>Charge<i>Plus</i></b><small>TI e Marketing Digital</small></span></span>
+  </header>
 
-  <div class="escolha" id="escolha">
-   <span class="brilho" aria-hidden="true"></span>
-   <h2>Como você prefere responder?</h2>
-   <p>Escolha o jeito mais confortável. Dá para trocar a qualquer momento.</p>
-   <div class="opcoes">
-    <button type="button" class="opc voz" id="guia-voz">
-     <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="5" height="7.5" rx="2"/><rect x="16.5" y="13" width="5" height="7.5" rx="2"/></svg></span>
-     <span><strong>Ouvir com narração</strong><span class="d">Uma voz lê cada pergunta e as opções. Você só toca na resposta.</span></span>
-     <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  <div class="ab-txt">
+   <p class="de-quem"><img class="logo-cli" alt="" width="28" height="28" hidden><span>Briefing de <strong class="nome-cli">sua empresa</strong></span></p>
+   <h1 id="ab-titulo">Vamos conversar</h1>
+   <p class="lede" id="ab-sub"></p>
+   <div class="ab-cta">
+    <button type="button" class="btn-p" id="comecar-voz">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+     <span>Conversar por voz</span>
     </button>
-    <button type="button" class="opc ler" id="guia-ler">
-     <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V19.900"/></svg></span>
-     <span><strong>Ler sozinha</strong><span class="d">Você lê e responde no seu ritmo, sem som.</span></span>
-     <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <button type="button" class="btn-s" id="comecar">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.100M10 10h.100M13.500 10h.100M17.500 10h.100M8 14h8"/></svg>
+     <span>Conversar por texto</span>
     </button>
+    <p class="ab-como">Pode responder por áudio ou por texto, do seu jeito. Leva uns 15 minutos e dá para trocar de um para o outro quando quiser.</p>
    </div>
-   <p class="obs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>Briefing confidencial. Suas respostas ficam salvas neste aparelho até o envio.</span></p>
+   <p class="ab-erro" id="ab-erro" role="alert" hidden></p>
+   <ul class="fatos">
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span><span>Fale ou escreva, como preferir</span></li>
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4Z"/><path d="M16 9a4.200 4.200 0 0 1 0 6M18.800 6.500a8 8 0 0 1 0 11"/></svg></span><span>Ela pode ler as perguntas em voz alta</span></li>
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><span>Pode parar e continuar depois</span></li>
+   </ul>
+   <p class="lgpd">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
+    <span>Suas respostas vão só para a Charge Plus, para preparar sua proposta. <button type="button" class="link" data-abre="dados">Como usamos seus dados</button></span>
+   </p>
+  </div>
+
+  <!-- Prévia decorativa da conversa (só em telas largas) -->
+  <div class="previa" aria-hidden="true">
+   <div class="pv-topo"><img src="/marca/icone-ti-marketing.svg" alt="" width="36" height="36"><div><b>Assistente Charge Plus</b><span><i></i>pronta para conversar</span></div></div>
+   <div class="pv-corpo">
+    <p class="pv-b a">Olá! Me conta como é o seu negócio hoje?</p>
+    <p class="pv-b c onda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><span class="barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>0:24</em></p>
+    <p class="pv-b a">Entendi. E quanto custa cada atendimento?</p>
+    <p class="pv-b c">Hoje cobro R$ 90 a sessão.</p>
+   </div>
+   <div class="pv-pe"><span>Escreva sua resposta</span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></b></div>
   </div>
  </div>
-</section>
-
-<main class="wrap">
- <aside class="lado">
-  <h2 id="etapas-t">Etapas</h2>
-  <nav id="nav" aria-labelledby="etapas-t"></nav>
- </aside>
- <section class="panel" id="panel" aria-live="polite">
-  <noscript><p>Este formulário precisa de JavaScript ativado no navegador.</p></noscript>
- </section>
 </main>
 
-<footer class="rodape">
- <div class="wrap">
-  <span class="feito">Briefing confidencial · preparado pela <img src="marca/charge-plus-logo-fundo-claro.svg" alt="Charge Plus" width="78" height="16"></span>
-  <a class="ajuda" id="ajuda" href="#" target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.400-4.300A8.500 8.500 0 1 1 20.500 11.700Z"/></svg>Precisa de ajuda? Fale com a gente</a>
- </div>
-</footer>
+<!-- ================= Conversa ================= -->
+<div class="tela conversa" id="conversa" hidden>
 
-<!-- Ordem importa: configuração, perguntas, script principal e por fim a narração -->
-<script src="config.js"></script>
-<script src="perguntas.js"></script>
-<script src="app.js"></script>
-<script src="leitura.js"></script>
+ <!-- Coluna da marca: só em telas largas. No celular o mesmo conteúdo fica no topo, recolhido. -->
+ <aside class="lado" aria-label="Sobre esta conversa">
+  <span class="marca" role="img" aria-label="Charge Plus TI e Marketing Digital"><img src="/marca/simbolo-escuro.svg" alt="" width="34" height="34"><span class="mk" aria-hidden="true"><b>Charge<i>Plus</i></b><small>TI e Marketing Digital</small></span></span>
+  <div class="lado-cli">
+   <p class="rot">Briefing de</p>
+   <h1 class="lado-t"><img class="logo-cli" alt="" width="44" height="44" hidden><span class="nome-cli"></span></h1>
+   <p class="lado-seg" id="ld-seg"></p>
+  </div>
+  <section class="temas-bloco" aria-labelledby="ld-temas-t">
+   <h2 class="rot" id="ld-temas-t"><span>O que vamos conversar</span><span class="cont" id="ld-cont"></span></h2>
+   <div class="fases" id="ld-temas"></div>
+  </section>
+  <div class="lado-pe">
+   <label class="chave"><input type="checkbox" class="voz-chave" role="switch"><span class="trilho" aria-hidden="true"></span><span class="chave-t">Ler respostas em voz alta</span></label>
+   <p class="lado-links"><button type="button" class="link" data-abre="dados">Como usamos seus dados</button><a class="link ajuda" target="_blank" rel="noopener" hidden>Falar com uma pessoa</a></p>
+  </div>
+ </aside>
+
+ <div class="chat">
+  <header class="topo">
+   <div class="topo-l">
+    <span class="marca" role="img" aria-label="Charge Plus TI e Marketing Digital"><img src="/marca/simbolo-escuro.svg" alt="" width="34" height="34"><span class="mk" aria-hidden="true"><b>Charge<i>Plus</i></b><small>TI e Marketing Digital</small></span></span>
+    <div class="quem">
+     <img src="/marca/icone-ti-marketing.svg" alt="" width="36" height="36">
+     <div><strong>Assistente Charge Plus</strong><span id="tp-estado">Assistente virtual</span></div>
+    </div>
+    <label class="chave compacta" title="Ler respostas em voz alta">
+     <input type="checkbox" class="voz-chave" role="switch" aria-label="Ler respostas em voz alta">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4Z"/><path class="ondas" d="M16 9a4.200 4.200 0 0 1 0 6M18.800 6.500a8 8 0 0 1 0 11"/></svg>
+     <span class="chave-t">Ler em voz alta</span>
+     <span class="trilho" aria-hidden="true"></span>
+    </label>
+   </div>
+   <!-- Progresso: discreto, abre a lista de temas -->
+   <button type="button" class="prog" id="prog" aria-expanded="false" aria-controls="prog-painel">
+    <img class="logo-cli" alt="" width="24" height="24" hidden>
+    <span class="prog-n">Briefing de <b class="nome-cli"></b></span>
+    <span class="prog-seg" id="prog-seg" aria-hidden="true"></span>
+    <span class="prog-t" id="prog-t"></span>
+    <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+   </button>
+   <div class="prog-painel" id="prog-painel" hidden>
+    <p class="rot">O que vamos conversar</p>
+    <div class="fases" id="tp-temas"></div>
+    <p class="prog-nota">Não precisa seguir ordem. A assistente vai marcando os assuntos conforme a conversa anda.</p>
+    <p class="lado-links"><button type="button" class="link" data-abre="dados">Como usamos seus dados</button><a class="link ajuda" target="_blank" rel="noopener" hidden>Falar com uma pessoa</a></p>
+   </div>
+  </header>
+
+  <div class="rolagem" id="rolagem" tabindex="-1">
+   <div class="msgs" id="msgs" role="log" aria-label="Conversa" aria-live="off"></div>
+  </div>
+  <button type="button" class="novas" id="novas" hidden>
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Nova mensagem
+  </button>
+
+  <footer class="compor" id="compor" data-estado="texto">
+   <div class="aviso" id="aviso" role="status" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.400v.100"/></svg>
+    <div class="aviso-c"><p id="aviso-t"></p><div class="aviso-a" id="aviso-a"></div></div>
+    <button type="button" class="fechar" id="aviso-x" aria-label="Fechar aviso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+   </div>
+
+   <!-- depois de gravar: a transcrição cai na caixa para ela conferir -->
+   <div class="conferir" id="conferir" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+    <span>Foi isso que você disse? Pode corrigir antes de enviar.</span>
+    <button type="button" class="link" id="descartar">Descartar</button>
+   </div>
+
+   <div class="linha" id="linha">
+    <div class="campo">
+     <textarea id="texto" rows="1" maxlength="4000" placeholder="Escreva sua resposta" aria-label="Sua resposta" autocomplete="off"></textarea>
+     <span class="conta" id="conta" hidden></span>
+    </div>
+    <button type="button" class="redondo enviar" id="enviar" aria-label="Enviar resposta" hidden>
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+    <button type="button" class="redondo mic" id="mic" aria-label="Gravar áudio">
+     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+    </button>
+   </div>
+
+   <div class="gravando" id="gravando" hidden>
+    <button type="button" class="redondo cancelar" id="g-cancelar" aria-label="Cancelar gravação">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.400h6.400a1.500 1.500 0 0 0 1.500-1.400l.8-12M10 11v5.500M14 11v5.500"/></svg>
+    </button>
+    <div class="g-meio">
+     <span class="ponto" aria-hidden="true"></span>
+     <span class="g-tempo" id="g-tempo" aria-live="off">0:00</span>
+     <canvas class="onda-cv" id="onda" aria-hidden="true"></canvas>
+    </div>
+    <button type="button" class="g-ok" id="g-ok">
+     <span>Pronto</span>
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+    </button>
+   </div>
+
+   <div class="ouvindo" id="ouvindo" hidden><span class="giro" aria-hidden="true"></span><span>Passando seu áudio para texto…</span></div>
+
+   <button type="button" class="modo-voz" id="modo-voz">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 6.500v11M12 3.500v17M16 7.500v9M20 10.500v3"/></svg>
+    <span>Conversar por voz, sem digitar</span>
+   </button>
+   <p class="dica" id="dica"></p>
+
+   <!-- Modo conversa por voz: mãos livres, como uma ligação -->
+   <div class="dock" id="dock" data-fase="ouvindo" hidden>
+    <button type="button" class="dock-b" id="dk-sair">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.100M10 10h.100M13.500 10h.100M17.500 10h.100M8 14h8"/></svg>
+     <span>Escrever</span>
+    </button>
+    <button type="button" class="orbe" id="dk-orbe" aria-describedby="dk-dica">
+     <span class="halo" aria-hidden="true"></span>
+     <span class="nucleo" aria-hidden="true">
+      <svg class="o-mic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+      <span class="o-pensa"><i></i><i></i><i></i></span>
+      <span class="o-fala"><i></i><i></i><i></i><i></i><i></i></span>
+      <svg class="o-play" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8.500 5.500v13a1 1 0 0 0 1.500.900l10.500-6.500a1 1 0 0 0 0-1.700L10 4.600a1 1 0 0 0-1.500.900Z"/></svg>
+     </span>
+     <span class="sr" id="dk-orbe-t">Encerrar minha fala e enviar</span>
+    </button>
+    <button type="button" class="dock-b" id="dk-pausa" aria-pressed="false">
+     <svg class="i-pausa" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.500" y="5" width="4" height="14" rx="1.300"/><rect x="13.500" y="5" width="4" height="14" rx="1.300"/></svg>
+     <span id="dk-pausa-t">Pausar</span>
+    </button>
+    <p class="dock-t" id="dk-t" role="status">Ouvindo você</p>
+    <p class="dock-d" id="dk-dica">Quando você parar de falar, eu envio.</p>
+   </div>
+   <p class="encerrada" id="encerrada" hidden>Conversa encerrada. <button type="button" class="link" id="ver-fim">Ver mensagem final</button></p>
+  </footer>
+ </div>
+</div>
+
+<!-- ================= Concluído ================= -->
+<main class="tela fim" id="fim" hidden tabindex="-1">
+ <div class="fim-wrap">
+  <span class="marca" role="img" aria-label="Charge Plus TI e Marketing Digital"><img src="/marca/simbolo-escuro.svg" alt="" width="34" height="34"><span class="mk" aria-hidden="true"><b>Charge<i>Plus</i></b><small>TI e Marketing Digital</small></span></span>
+  <div class="fim-selo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+  <h1 id="fim-t">Recebemos a sua conversa</h1>
+  <p class="lede">Obrigada pelo seu tempo. A nossa equipe vai ler tudo com calma e preparar uma proposta feita para <span id="fim-nome">o seu negócio</span>.</p>
+  <ol class="passos">
+   <li><span class="n">1</span><span><strong>A gente estuda o que você contou</strong>Sem pressa e sem resposta pronta.</span></li>
+   <li><span class="n">2</span><span><strong>Você recebe a proposta</strong>Com números do seu negócio, pelo WhatsApp.</span></li>
+   <li><span class="n">3</span><span><strong>Conversamos para ajustar</strong>Você decide o que faz sentido.</span></li>
+  </ol>
+  <div class="fim-acoes">
+   <a class="btn-p ajuda" target="_blank" rel="noopener" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.400-4.300A8.500 8.500 0 1 1 20.500 11.700Z"/></svg>
+    <span>Falar com a Charge Plus</span>
+   </a>
+   <button type="button" class="btn-s" id="rever">Rever a conversa</button>
+  </div>
+ </div>
+</main>
+
+<!-- ================= Link inválido ================= -->
+<main class="tela aviso-tela" id="sem-link" hidden>
+ <div class="fim-wrap">
+  <span class="marca" role="img" aria-label="Charge Plus TI e Marketing Digital"><img src="/marca/simbolo-escuro.svg" alt="" width="34" height="34"><span class="mk" aria-hidden="true"><b>Charge<i>Plus</i></b><small>TI e Marketing Digital</small></span></span>
+  <h1 id="sl-t">Não encontramos este briefing</h1>
+  <p class="lede" id="sl-p">Confira se o link está completo, do jeito que você recebeu. Se continuar assim, fale com a gente.</p>
+  <div class="fim-acoes">
+   <a class="btn-p ajuda" target="_blank" rel="noopener" hidden><span>Falar com a Charge Plus</span></a>
+   <button type="button" class="btn-s" id="sl-de-novo">Tentar de novo</button>
+  </div>
+ </div>
+</main>
+
+<!-- ================= Como usamos seus dados ================= -->
+<dialog class="folha" id="dados" aria-labelledby="dados-t">
+ <div class="folha-c">
+  <h2 id="dados-t">Como usamos seus dados</h2>
+  <ul>
+   <li><strong>Para quê.</strong> Só para entender o seu negócio e preparar a sua proposta.</li>
+   <li><strong>Quem vê.</strong> A equipe da Charge Plus. Não vendemos nem repassamos suas respostas.</li>
+   <li><strong>O que fica guardado.</strong> O texto da conversa e os áudios que você enviar. Os áudios viram texto para a assistente entender.</li>
+   <li><strong>Assistente virtual.</strong> Você conversa com uma inteligência artificial, que processa as mensagens para responder.</li>
+   <li><strong>Seus direitos.</strong> Pode pedir para ver, corrigir ou apagar tudo quando quiser. É só falar com a gente.</li>
+  </ul>
+  <p class="folha-nota">Evite mandar senhas, dados de cartão ou documentos pessoais. Não precisamos deles.</p>
+  <button type="button" class="btn-escuro" data-fecha="dados">Entendi</button>
+ </div>
+</dialog>
+
+<div class="sr" id="anuncio" aria-live="polite" aria-atomic="true"></div>
+<div class="torrada" id="torrada" role="status" hidden></div>
+
+<script src="/js/chat.js"></script>
 </body>
 </html>

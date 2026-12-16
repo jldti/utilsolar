@@ -74,8 +74,8 @@
    * A página veste a marca de quem responde. Para uma cliente nova, acrescente uma linha aqui com o
    * mesmo nome usado em ?c= ; `logo` (imagem quadrada em img/) é opcional. Sem cadastro, usa o nome do link. */
   var MARCAS = {
-    'lumiere-bronze': { l1: 'Lumière', l2: 'Bronze', logo: 'img/lumiere-logo.jpg' },
-    'lumiere': { l1: 'Lumière', l2: 'Bronze', logo: 'img/lumiere-logo.jpg' }
+    'lumiere-bronze': { l1: 'Lumière', l2: 'Bronze', logo: '../img/lumiere-logo.jpg' },
+    'lumiere': { l1: 'Lumière', l2: 'Bronze', logo: '../img/lumiere-logo.jpg' }
   };
   var marca = MARCAS[cliente];
   if (!marca) {
